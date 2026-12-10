@@ -1,0 +1,1021 @@
+/* SkyPanelV2 global styles — Tailwind v4 + shadcn base-nova tokens */
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+/* Orbitron Variable — Motion Fit brand kit headings (used by the motionfit theme preset) */
+@import "@fontsource-variable/orbitron";
+@import "./styles/dashboard.css";
+/* Neobrutalism skin — gated on html[data-ui-style="neobrutalism"] (Admin → Theme → Interface Style).
+   Must stay UNLAYERED (no @layer): unlayered CSS beats Tailwind's @layer utilities. */
+@import "./styles/neobrutalism.css";
+
+@import "tailwindcss";
+
+/* dnd-kit: prevent browser touch/scroll interference on sortable drag handles */
+[aria-roledescription="sortable"] {
+  touch-action: none;
+}
+
+/* Class-based dark mode (matches ThemeContext / theme-init.js) */
+@custom-variant dark (&:is(.dark *));
+
+/* Map semantic design tokens into Tailwind utilities */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-purple: var(--accent-purple);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-heading: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-mobile-slide-up: mobile-slide-up 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-mobile-slide-down: mobile-slide-down 0.2s cubic-bezier(0.4, 0, 1, 1);
+  --animate-mobile-fade-in: mobile-fade-in 0.2s ease-out;
+  --animate-mobile-fade-out: mobile-fade-out 0.15s ease-in;
+  --color-invert-foreground: var(--invert-foreground);
+  --color-invert: var(--invert);
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto));
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height, var(--accordion-panel-height, auto));
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes mobile-slide-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 100%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes mobile-slide-down {
+    from {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      opacity: 0;
+      transform: translate3d(0, 100%, 0);
+    }
+  }
+
+  @keyframes mobile-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes mobile-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+/* Baseline tokens (HSL channels). ThemeContext injects full hsl() or channel values per preset. */
+:root {
+  --announcement-banner-height: 0px;
+  /*
+   * Floating SiteTopBar card total occupied height: viewport top inset
+   * (pt-3 / sm:pt-4 / lg:pt-6 = 12/16/24px) + h-14 row (56px) + pb-3 shadow
+   * gap (12px) = 80/84/92px. Responsive overrides below. Keep in sync with
+   * src/components/site/SiteTopBar.tsx (sticky header + card wrapper).
+   */
+  --topbar-height: 5rem;
+  --radius: 0.5rem;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-heading: var(--font-sans);
+
+  --background: hsl(240 5% 97%);
+  --foreground: hsl(0 0% 3.9%);
+  --muted: hsl(240 5% 93%);
+  --muted-foreground: hsl(240 4% 40%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 3.9%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 3.9%);
+  --border: hsl(240 6% 84%);
+  --input: hsl(240 6% 84%);
+  --primary: hsl(0 0% 9%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(240 5% 93%);
+  --secondary-foreground: hsl(0 0% 9%);
+  --accent: hsl(240 5% 93%);
+  --accent-foreground: hsl(0 0% 9%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --success: hsl(142 76% 36%);
+  --success-foreground: hsl(0 0% 98%);
+  --info: hsl(221 83% 53%);
+  --info-foreground: hsl(0 0% 98%);
+  --warning: hsl(38 92% 50%);
+  --warning-foreground: hsl(0 0% 9%);
+  --accent-orange: hsl(25 95% 53%);
+  --accent-purple: hsl(270 65% 60%);
+  --chart-1: hsl(12 76% 61%);
+  --chart-2: hsl(173 58% 39%);
+  --chart-3: hsl(197 37% 24%);
+  --chart-4: hsl(43 74% 66%);
+  --chart-5: hsl(27 87% 67%);
+  --ring: hsl(0 0% 3.9%);
+  --sidebar-background: hsl(240 5% 97%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 5% 92%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(240 6% 86%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --invert: var(--color-zinc-900);
+  --invert-foreground: var(--color-zinc-50);
+}
+
+/*
+ * Floating topbar height, responsive steps matching the card wrapper insets
+ * (Tailwind v4 default sm = 40rem, lg = 64rem — no --breakpoint-* overrides
+ * exist). Consumers: DocsShell/BlogShell sticky rails, Regions sticky filter
+ * card, docs/blog prose scroll-margin-top, TOC scrollspy offsets.
+ */
+@media (min-width: 40rem) {
+  :root {
+    --topbar-height: 5.25rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --topbar-height: 5.75rem;
+  }
+}
+
+.dark {
+  --background: hsl(0 0% 3.9%);
+  --foreground: hsl(0 0% 98%);
+  --muted: hsl(0 0% 14.9%);
+  --muted-foreground: hsl(0 0% 63.9%);
+  --popover: hsl(0 0% 3.9%);
+  --popover-foreground: hsl(0 0% 98%);
+  --card: hsl(0 0% 3.9%);
+  --card-foreground: hsl(0 0% 98%);
+  --border: hsl(0 0% 14.9%);
+  --input: hsl(0 0% 14.9%);
+  --primary: hsl(0 0% 98%);
+  --primary-foreground: hsl(0 0% 9%);
+  --secondary: hsl(0 0% 14.9%);
+  --secondary-foreground: hsl(0 0% 98%);
+  --accent: hsl(0 0% 14.9%);
+  --accent-foreground: hsl(0 0% 98%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --success: hsl(142 70% 45%);
+  --success-foreground: hsl(0 0% 98%);
+  --info: hsl(221 83% 63%);
+  --info-foreground: hsl(0 0% 98%);
+  --warning: hsl(38 92% 55%);
+  --warning-foreground: hsl(0 0% 9%);
+  --accent-orange: hsl(25 95% 58%);
+  --accent-purple: hsl(270 65% 68%);
+  --chart-1: hsl(220 70% 50%);
+  --chart-2: hsl(160 60% 45%);
+  --chart-3: hsl(30 80% 55%);
+  --chart-4: hsl(280 65% 60%);
+  --chart-5: hsl(340 75% 55%);
+  --ring: hsl(0 0% 83.1%);
+  --sidebar-background: hsl(0 0% 3.9%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --invert: var(--color-zinc-700);
+  --invert-foreground: var(--color-zinc-50);
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  width: 100%;
+  max-width: 1400px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ── Global themed scrollbars ──────────────────────────────────────────────
+   Subtle, on-brand scrollbars across the app (workspace pane, lists, dialogs,
+   dropdowns). Follows light/dark + theme presets via semantic tokens.
+   More specific rules (TipTap editor, Leaflet, .scroll-area-thin) override
+   these where they need a different look. */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted-foreground) 35%, transparent)
+      transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in srgb, var(--primary) 60%, transparent);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* ── App surface styles (mobile, editor, maps, shell) ── */
+/*
+ * Sonner toast accents — fully theme-token driven.
+ * Surface / text / radius come from --normal-* (sonner.tsx) → popover / border / radius.
+ * Status accents must track Admin → Theme presets (ThemeContext injects --primary etc.).
+ * Never hardcode greys: loading uses --primary (brand), not muted-foreground.
+ */
+[data-sonner-toaster] [data-sonner-toast] {
+  font-family: var(--font-sans);
+  background: var(--popover) !important;
+  color: var(--popover-foreground) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.12), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Neobrutalism toast override lives in src/styles/neobrutalism.css
+   (html[data-ui-style="neobrutalism"] + !important) so this block stays
+   the default-skin source of truth. */
+
+[data-sonner-toast][data-type="success"] {
+  border-left: 4px solid var(--success) !important;
+}
+[data-sonner-toast][data-type="error"] {
+  border-left: 4px solid var(--destructive) !important;
+}
+[data-sonner-toast][data-type="warning"] {
+  border-left: 4px solid var(--warning) !important;
+}
+[data-sonner-toast][data-type="info"] {
+  border-left: 4px solid var(--info) !important;
+}
+/* Loading / default / promise-in-flight: brand primary from active theme preset */
+[data-sonner-toast][data-type="loading"],
+[data-sonner-toast]:not([data-type]),
+[data-sonner-toast][data-type="default"] {
+  border-left: 4px solid var(--primary) !important;
+}
+
+[data-sonner-toast][data-type="success"] [data-icon] {
+  color: var(--success);
+}
+[data-sonner-toast][data-type="error"] [data-icon] {
+  color: var(--destructive);
+}
+[data-sonner-toast][data-type="warning"] [data-icon] {
+  color: var(--warning);
+}
+[data-sonner-toast][data-type="info"] [data-icon] {
+  color: var(--info);
+}
+[data-sonner-toast][data-type="loading"] [data-icon],
+[data-sonner-toast]:not([data-type]) [data-icon],
+[data-sonner-toast][data-type="default"] [data-icon] {
+  color: var(--primary);
+}
+
+/* Close button + action buttons inherit theme, not Sonner greys */
+[data-sonner-toast] [data-close-button] {
+  background: var(--popover) !important;
+  border-color: var(--border) !important;
+  color: var(--muted-foreground) !important;
+}
+[data-sonner-toast] [data-close-button]:hover {
+  background: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+}
+[data-sonner-toast] [data-button] {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+[data-sonner-toast] [data-cancel] {
+  background: var(--secondary) !important;
+  color: var(--secondary-foreground) !important;
+}
+
+/* Mobile parity — token-driven, same accent system as desktop */
+@media (max-width: 767px) {
+  [data-sonner-toast] {
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 16px 20px;
+    min-height: 60px;
+    border-radius: 12px;
+    max-width: 90vw;
+    margin: 0 auto;
+    word-break: break-word;
+  }
+
+  /* Ensure toasts are positioned correctly on mobile */
+  [data-sonner-toaster] {
+    top: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: auto !important;
+    max-width: 90vw !important;
+  }
+
+  /* Mobile form validation styles */
+  .mobile-form-error {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    padding: 12px 16px !important;
+    margin-top: 8px !important;
+    border-radius: 8px !important;
+    background: color-mix(in srgb, var(--destructive) 0.1, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--destructive) 0.3, transparent) !important;
+    color: var(--destructive) !important;
+  }
+
+  .mobile-form-success {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    padding: 12px 16px !important;
+    margin-top: 8px !important;
+    border-radius: 8px !important;
+    background: color-mix(in srgb, var(--success) 0.1, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--success) 0.3, transparent) !important;
+    color: var(--success) !important;
+  }
+}
+
+/* Mobile loading states */
+@media (max-width: 767px) {
+  .mobile-loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-loading-content {
+    background: var(--background);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 40px color-mix(in srgb, var(--foreground) 0.15, transparent);
+    text-align: center;
+    max-width: 280px;
+    margin: 0 20px;
+  }
+
+  .mobile-loading-spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 16px;
+  }
+
+  .mobile-loading-text {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--foreground);
+    margin-bottom: 8px;
+  }
+
+  .mobile-loading-subtext {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--muted-foreground);
+  }
+}
+
+/* Mobile-optimized animations and transitions */
+@media (max-width: 767px) {
+  /* Hardware-accelerated modal animations for mobile */
+  .mobile-modal-enter {
+    animation: mobile-modal-slide-up 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform: translate3d(0, 0, 0); /* Force hardware acceleration */
+    will-change: transform, opacity;
+  }
+
+  .mobile-modal-exit {
+    animation: mobile-modal-slide-down 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+    transform: translate3d(0, 0, 0); /* Force hardware acceleration */
+    will-change: transform, opacity;
+  }
+
+  .mobile-modal-overlay-enter {
+    animation: mobile-overlay-fade-in 0.2s ease-out forwards;
+    will-change: opacity;
+  }
+
+  .mobile-modal-overlay-exit {
+    animation: mobile-overlay-fade-out 0.15s ease-in forwards;
+    will-change: opacity;
+  }
+
+  /* Optimized step transitions for mobile */
+  .mobile-step-transition {
+    transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translate3d(0, 0, 0); /* Force hardware acceleration */
+    will-change: transform;
+  }
+
+  /* Reduced motion for mobile devices with limited resources */
+  .mobile-reduced-motion {
+    animation-duration: 0.1s !important;
+    transition-duration: 0.1s !important;
+  }
+
+  /* Touch feedback animations */
+  .mobile-touch-feedback {
+    transition: transform 0.1s ease-out, background-color 0.1s ease-out;
+    transform: translate3d(0, 0, 0);
+    will-change: transform, background-color;
+  }
+
+  .mobile-touch-feedback:active {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+}
+
+/* Mobile animation keyframes */
+@keyframes mobile-modal-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mobile-modal-slide-down {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes mobile-overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mobile-overlay-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Performance optimizations for mobile */
+@media (max-width: 767px) {
+  /* Optimize scrolling performance */
+  .mobile-scroll-optimized {
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+    transform: translate3d(0, 0, 0);
+    will-change: scroll-position;
+  }
+
+  /* Optimize backdrop blur for mobile */
+  .mobile-backdrop-optimized {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Fallback for devices that don't support backdrop-filter */
+  @supports not (backdrop-filter: blur(8px)) {
+    .mobile-backdrop-optimized {
+      background: rgba(0, 0, 0, 0.8);
+    }
+  }
+}
+
+/* Prefers reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-modal-enter,
+  .mobile-modal-exit,
+  .mobile-step-transition,
+  .mobile-touch-feedback {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── TipTap rich text editor styles ──────────────────────────────────────── */
+
+/* Editor body — normal readable text */
+.tiptap-editor-content .tiptap.tiptap-body {
+  outline: none;
+  padding: 12px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--foreground);
+  overflow-y: auto;
+}
+
+/* Placeholder */
+.tiptap-editor-content .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Paragraphs */
+.tiptap-editor-content .tiptap p {
+  margin: 0 0 0.75em 0;
+}
+
+/* Headings */
+.tiptap-editor-content .tiptap h1 { font-size: 1.75rem; font-weight: 700; margin: 1em 0 0.5em; }
+.tiptap-editor-content .tiptap h2 { font-size: 1.4rem; font-weight: 600; margin: 0.85em 0 0.4em; }
+.tiptap-editor-content .tiptap h3 { font-size: 1.2rem; font-weight: 600; margin: 0.75em 0 0.35em; }
+.tiptap-editor-content .tiptap h4 { font-size: 1.05rem; font-weight: 600; margin: 0.65em 0 0.3em; }
+
+/* Inline code — high contrast */
+.tiptap-editor-content .tiptap code {
+  background-color: var(--muted);
+  color: var(--foreground);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 500;
+}
+
+/* Code blocks — high contrast with proper scrollbar */
+.tiptap-editor-content .tiptap pre {
+  background-color: hsl(220 14% 12%);
+  color: #e4e4e7;
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.dark .tiptap-editor-content .tiptap pre {
+  background-color: hsl(220 14% 10%);
+}
+
+.tiptap-editor-content .tiptap pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  font-weight: 400;
+}
+
+/* Syntax highlight tokens — readable on dark bg */
+.tiptap-editor-content .tiptap pre .hljs-keyword,
+.tiptap-editor-content .tiptap pre .hljs-selector-tag,
+.tiptap-editor-content .tiptap pre .hljs-built_in { color: #c678dd; }
+.tiptap-editor-content .tiptap pre .hljs-string,
+.tiptap-editor-content .tiptap pre .hljs-attr { color: #98c379; }
+.tiptap-editor-content .tiptap pre .hljs-number,
+.tiptap-editor-content .tiptap pre .hljs-literal { color: #d19a66; }
+.tiptap-editor-content .tiptap pre .hljs-comment,
+.tiptap-editor-content .tiptap pre .hljs-doctag { color: #7f848e; font-style: italic; }
+.tiptap-editor-content .tiptap pre .hljs-title,
+.tiptap-editor-content .tiptap pre .hljs-function { color: #61afef; }
+.tiptap-editor-content .tiptap pre .hljs-type,
+.tiptap-editor-content .tiptap pre .hljs-params { color: #e5c07b; }
+.tiptap-editor-content .tiptap pre .hljs-meta { color: #56b6c2; }
+.tiptap-editor-content .tiptap pre .hljs-attr { color: #d19a66; }
+.tiptap-editor-content .tiptap pre .hljs-tag { color: #e06c75; }
+.tiptap-editor-content .tiptap pre .hljs-name { color: #e06c75; }
+.tiptap-editor-content .tiptap pre .hljs-variable { color: #e06c75; }
+.tiptap-editor-content .tiptap pre .hljs-selector-class { color: #d19a66; }
+.tiptap-editor-content .tiptap pre .hljs-selector-id { color: #61afef; }
+.tiptap-editor-content .tiptap pre .hljs { background: none; }
+
+/* OpenClaw chat markdown code blocks — mirrors the TipTap One-Dark palette
+   above but scoped to .openclaw-md so it doesn't leak into other surfaces. */
+.openclaw-md .hljs-keyword,
+.openclaw-md .hljs-selector-tag,
+.openclaw-md .hljs-built_in { color: #c678dd; }
+.openclaw-md .hljs-string,
+.openclaw-md .hljs-attr { color: #98c379; }
+.openclaw-md .hljs-number,
+.openclaw-md .hljs-literal { color: #d19a66; }
+.openclaw-md .hljs-comment,
+.openclaw-md .hljs-doctag { color: #7f848e; font-style: italic; }
+.openclaw-md .hljs-title,
+.openclaw-md .hljs-function { color: #61afef; }
+.openclaw-md .hljs-type,
+.openclaw-md .hljs-params { color: #e5c07b; }
+.openclaw-md .hljs-meta { color: #56b6c2; }
+.openclaw-md .hljs-tag,
+.openclaw-md .hljs-name,
+.openclaw-md .hljs-variable { color: #e06c75; }
+.openclaw-md .hljs-selector-class { color: #d19a66; }
+.openclaw-md .hljs-selector-id { color: #61afef; }
+.openclaw-md .hljs { background: none; }
+
+/* Tables */
+.tiptap-editor-content .tiptap table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  overflow: hidden;
+}
+.tiptap-editor-content .tiptap table td,
+.tiptap-editor-content .tiptap table th {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  min-width: 80px;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+.tiptap-editor-content .tiptap table th {
+  background-color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+}
+.tiptap-editor-content .tiptap table .selectedCell {
+  background-color: var(--accent);
+}
+
+/* Blockquote */
+.tiptap-editor-content .tiptap blockquote {
+  border-left: 4px solid color-mix(in srgb, var(--muted-foreground) 0.3, transparent);
+  margin: 1em 0;
+  padding-left: 16px;
+  color: var(--muted-foreground);
+}
+
+/* Lists */
+.tiptap-editor-content .tiptap ul,
+.tiptap-editor-content .tiptap ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+.tiptap-editor-content .tiptap li {
+  margin: 2px 0;
+}
+
+/* Images */
+.tiptap-editor-content .tiptap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Links */
+.tiptap-editor-content .tiptap a {
+  color: var(--primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Horizontal rule */
+.tiptap-editor-content .tiptap hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5em 0;
+}
+
+/* Scrollbar for the editor content area */
+.tiptap-editor-content {
+  overflow-y: auto;
+}
+.tiptap-editor-content::-webkit-scrollbar {
+  width: 8px;
+}
+.tiptap-editor-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tiptap-editor-content::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--muted-foreground) 0.2, transparent);
+  border-radius: 4px;
+}
+.tiptap-editor-content::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--muted-foreground) 0.4, transparent);
+}
+
+/* ============================================
+   Leaflet Map Dark Mode Overrides
+   ============================================ */
+
+.leaflet-container {
+  font-family: inherit;
+  border-radius: 0.5rem;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  padding: 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-content {
+  margin: 0;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.dark .leaflet-popup-tip {
+  background: var(--card);
+}
+
+.dark .leaflet-popup-close-button {
+  color: var(--muted-foreground);
+}
+
+.dark .leaflet-popup-close-button:hover {
+  color: var(--foreground);
+}
+
+/* Zoom controls */
+.dark .leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dark .leaflet-control-zoom a {
+  background: var(--card);
+  color: var(--foreground);
+  border-color: var(--border) !important;
+}
+
+.dark .leaflet-control-zoom a:hover {
+  background: var(--muted);
+}
+
+.dark .leaflet-control-zoom-in {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* Attribution */
+.dark .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--card) 0.8, transparent) !important;
+  color: var(--muted-foreground);
+}
+
+.dark .leaflet-control-attribution a {
+  color: var(--primary);
+}
+
+/* Custom cluster icons */
+.custom-cluster-icon {
+  background: transparent !important;
+}
+
+.dark .marker-cluster {
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.dark .marker-cluster div {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.dark .marker-cluster-small {
+  background: rgba(59, 130, 246, 0.6);
+}
+
+.dark .marker-cluster-small div {
+  background: #3b82f6;
+  color: white;
+}
+
+.dark .marker-cluster-medium {
+  background: rgba(234, 179, 8, 0.6);
+}
+
+.dark .marker-cluster-medium div {
+  background: #eab308;
+  color: black;
+}
+
+.dark .marker-cluster-large {
+  background: rgba(239, 68, 68, 0.6);
+}
+
+.dark .marker-cluster-large div {
+  background: #ef4444;
+  color: white;
+}
+
+/* Custom region markers */
+.custom-region-marker {
+  background: transparent !important;
+}
+
+.region-marker:hover {
+  transform: scale(1.1);
+}
+
+/* Region popup animations */
+.leaflet-popup-content-wrapper {
+  animation: popupFadeIn 0.2s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scrollbar for map container if needed */
+.leaflet-map-container ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.leaflet-map-container ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.leaflet-map-container ::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--muted-foreground) 0.2, transparent);
+  border-radius: 3px;
+}
+
+/* Authenticated shell (AppLayout): SidebarProvider uses min-h-svh; AnnouncementBannerWrapper adds
+   padding-top: var(--announcement-banner-height). Without subtracting here, total height > 100svh and
+   the document scrolls while .terminal-main-scroll also scrolls. These rules load after Tailwind. */
+/* !important: defeat Tailwind `min-h-svh` on the same node (SidebarProvider) regardless of bundle order */
+.dashboard-app-shell {
+  min-height: calc(100svh - var(--announcement-banner-height, 0px)) !important;
+  height: calc(100svh - var(--announcement-banner-height, 0px)) !important;
+  max-height: calc(100svh - var(--announcement-banner-height, 0px)) !important;
+}
+
+/* Belt-and-suspenders: when the authenticated shell is mounted, keep wheel/trackpad scroll on
+   .terminal-main-scroll only, not on the document (pairs with overscroll-behavior on that region). */
+html:has(.dashboard-app-shell),
+body:has(.dashboard-app-shell) {
+  height: 100%;
+  overflow: hidden;
+}
+
+body:has(.dashboard-app-shell) #root {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Reusable thin, on-brand scrollbar. Used where Radix ScrollArea can't mount
+   its thumb (Root without a definite height) — e.g. the homepage region list,
+   which is constrained only by max-height. Mirrors the shadcn/Radix thumb
+   palette: muted-foreground at low opacity, brightening to brand primary. */
+.scroll-area-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 0.35, transparent) transparent;
+}
+.scroll-area-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-area-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-area-thin::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--muted-foreground) 0.35, transparent);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.scroll-area-thin::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--primary) 0.6, transparent);
+}

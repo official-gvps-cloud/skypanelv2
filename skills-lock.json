@@ -1,0 +1,2080 @@
+{
+  "version": 1,
+  "skills": {
+    "access": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "external_plugins/discord/skills/access/SKILL.md",
+      "computedHash": "658df698a3f86733c01cbc007f7bb6cff907656765a58ab0f6f884ca8bdf3bf7"
+    },
+    "accessibility-review": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "design/skills/accessibility-review/SKILL.md",
+      "computedHash": "987e6d762060025045c4cc243cbc2feefc5397bb2998d666b4c334c4c1e19d8a"
+    },
+    "account-research": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "sales/skills/account-research/SKILL.md",
+      "computedHash": "8e17bf0b44d475bc43142fd4aa6d74fddb8f15b7c8b910066f3b3528a9c81521"
+    },
+    "agent-development": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/plugin-dev/skills/agent-development/SKILL.md",
+      "computedHash": "d1b651e2d9c1ebefeecbd88be824013cd9693a4f1268404b571d18f396bc18b5"
+    },
+    "ai-inventory": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ai-governance-legal/skills/ai-inventory/SKILL.md",
+      "computedHash": "18fa696eb4047bcccda02c687371625a100305cb9e33144aac48741e8bf3c36f"
+    },
+    "ai-tool-handoff": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "corporate-legal/skills/ai-tool-handoff/SKILL.md",
+      "computedHash": "f6bf2e301427fb2eb7120d2f4f24af79076b4da59f43ab1a1f000ef02c784102"
+    },
+    "aia-generation": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ai-governance-legal/skills/aia-generation/SKILL.md",
+      "computedHash": "02271886b10e4da1b3cb638f470c68f066e23f8462606e684d0a43539d9cd22d"
+    },
+    "algorithmic-art": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/algorithmic-art/SKILL.md",
+      "computedHash": "b2ca295de7f9c86c444f1fa21239e22e0eb7013ced1c652169b9402cc96ff744"
+    },
+    "amendment-history": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/amendment-history/SKILL.md",
+      "computedHash": "6a08f4c7c8725fe366b2e903571f12ef44ba93926adf7e7f51e8dab6110a52e2"
+    },
+    "analyze": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "data/skills/analyze/SKILL.md",
+      "computedHash": "25eedc0a20bc437e8620b45df1513fd448696a400e81cacaf56acc546ed03172"
+    },
+    "applying-brand-guidelines": {
+      "source": "smithery.ai",
+      "sourceType": "well-known",
+      "computedHash": "e74925ac6b9d20e39a685c79847e6043c965f60e6af4dd814153e98155a4c681"
+    },
+    "architecture": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/architecture/SKILL.md",
+      "computedHash": "0220c55f7be41d5ac6e622510b3367e7ad023cbcd9b804a43ede7db82185eafb"
+    },
+    "audit-support": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "finance/skills/audit-support/SKILL.md",
+      "computedHash": "eb71c559ce589d5d6921a671add76459b9c23b8dc19fb64f1466c4a9fd1c835b"
+    },
+    "auto-updater": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-builder-hub/skills/auto-updater/SKILL.md",
+      "computedHash": "026f5e0e6a41b65afdaaf030332594be4e294182c6721e529a2ce340ce3fa01b"
+    },
+    "autofix": {
+      "source": "coderabbitai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/autofix/SKILL.md",
+      "computedHash": "421f9102c20fb1c91d87a10ca9bee2e91c7e632e644dfdd3dc013e53865df6c1"
+    },
+    "bar-prep-questions": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/bar-prep-questions/SKILL.md",
+      "computedHash": "4ec60ba6e2278f2dc53baa3b72779b076a1987b1acd86b1797317435bb7a8bbd"
+    },
+    "board-minutes": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "corporate-legal/skills/board-minutes/SKILL.md",
+      "computedHash": "47022ea194e81f7ec266efb56fb559d9fc31a1e8a7602c1b4971a88588fc3512"
+    },
+    "brand-guidelines": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/brand-guidelines/SKILL.md",
+      "computedHash": "e48840db6ea772ceecdb68b4e50f8cc77e2534b7580aeaf4a6fe6ee7bd845d7d"
+    },
+    "brand-review": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "marketing/skills/brand-review/SKILL.md",
+      "computedHash": "266e6795caefed694696f2b71d201295d6f0d2cce1e6ed5ee24195b09e34148d"
+    },
+    "brand-voice-enforcement": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/brand-voice/skills/brand-voice-enforcement/SKILL.md",
+      "computedHash": "8269b6edf6ff2fd889707fc017b4f552d5bb39c2a5b6a0a17dc68e28577832ac"
+    },
+    "brief": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "legal/skills/brief/SKILL.md",
+      "computedHash": "32587b75e2c39e3021d9bcc2e06e4e521c62af07a5827a84aa9c3d9c61ba693d"
+    },
+    "brief-section-drafter": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/brief-section-drafter/SKILL.md",
+      "computedHash": "deadfc880a705c2f98396d2c2861ad284ca8487815cace5c9418bc8db9689105"
+    },
+    "build-dashboard": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "data/skills/build-dashboard/SKILL.md",
+      "computedHash": "978eb2a7d02cfb91967e94f78567464a68aa222c4e95583d1c7a970d89028c00"
+    },
+    "build-guide": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/build-guide/SKILL.md",
+      "computedHash": "9b5475b8bb009fef3b874fa37611f17f57fab3d49823b890b9642d04d2a3bb85"
+    },
+    "build-mcp-app": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md",
+      "computedHash": "b6c70a7b3d3c685e813706d94a0383cd0d2eff4d7a9eb963efd22445a8d946c6"
+    },
+    "build-mcp-server": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md",
+      "computedHash": "b98ddf5944e3a1e2bdaad3d6fc3d2afbe29941595817721971cf41d6da81c81e"
+    },
+    "build-mcpb": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/mcp-server-dev/skills/build-mcpb/SKILL.md",
+      "computedHash": "97eaeeffb27721ffe5fc4ada6e3c15cffbf4121616603cd1b5f3f5da41102a7b"
+    },
+    "build-zoom-bot": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/build-zoom-bot/SKILL.md",
+      "computedHash": "f3e51756a51774d36cb1fd7753fa383c4a03fb711f3f448f601d6317dac391f1"
+    },
+    "build-zoom-contact-center-app": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/contact-center/SKILL.md",
+      "computedHash": "93c81b81090e490f162451d1badaa651fc1a45b3e0d672bec26b3be344681175"
+    },
+    "build-zoom-meeting-app": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/build-zoom-meeting-app/SKILL.md",
+      "computedHash": "488e8f05a3cef529bfbd22a57c1211b040ccfbc18a4a66db5da46a744a47a763"
+    },
+    "build-zoom-meeting-sdk-app": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/meeting-sdk/SKILL.md",
+      "computedHash": "b9cf02db3c808f5e5553ca62da89eb046a42abd5bdac58ff7d356d395ef26c61"
+    },
+    "build-zoom-phone-integration": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/phone/SKILL.md",
+      "computedHash": "b3e9d49d0c92e53a1e4de91749abf989000b110b2c0fb14d7cb960293fb58802"
+    },
+    "build-zoom-rest-api-app": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/rest-api/SKILL.md",
+      "computedHash": "82280774f43e9f5b05280d21082f059d9a8808694499f340232ec4ef2fbe1e18"
+    },
+    "build-zoom-team-chat-app": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/team-chat/SKILL.md",
+      "computedHash": "5b8cd70fb4d9e6462656aa06082ef5ee1ec1c381de0d1a3932cfd2f728caa846"
+    },
+    "build-zoom-video-sdk-app": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/video-sdk/SKILL.md",
+      "computedHash": "a3a3bb0ec0d18bd48e4395d3d7ef4712da1f96723e181a48b3c9e50c50198b85"
+    },
+    "build-zoom-virtual-agent": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/virtual-agent/SKILL.md",
+      "computedHash": "a8147cc77286535ce0ca53715d4bac8538b347673e02e7ee1d8363be8b35e8c8"
+    },
+    "building-components": {
+      "source": "vercel/components.build",
+      "sourceType": "github",
+      "skillPath": "skills/building-components/SKILL.md",
+      "computedHash": "20889af7cb9b3abca1e38824f7fffaa873eb0cc4d45187967b97bd85462cf934"
+    },
+    "business-pulse": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/business-pulse/SKILL.md",
+      "computedHash": "b5f77dcc0ada4e0f213204fcd97c484b66f72ca4a2523b7788da9eeec289d2c5"
+    },
+    "call-list": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/call-list/SKILL.md",
+      "computedHash": "f1aab0c2733115e20b7e38e2edd753e4fb3ed4d6c6115e7f01fd082dafd3a1f7"
+    },
+    "call-prep": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "sales/skills/call-prep/SKILL.md",
+      "computedHash": "e036580ab481e0ee99ac2df7e6c47be1f44c27782d5f0dbb904e536e7ddcb0b1"
+    },
+    "call-summary": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "sales/skills/call-summary/SKILL.md",
+      "computedHash": "bb576dbaab22f8a5cdab2c82c8dd624b89a0dc0a20d73380d47b1bdc8797d1e4"
+    },
+    "campaign-plan": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "marketing/skills/campaign-plan/SKILL.md",
+      "computedHash": "2335b5e87cc366b7cd6113dac41387a56e0fbf2102e3fe67fe4a2bdead60fd7d"
+    },
+    "canva-creator": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/canva-creator/SKILL.md",
+      "computedHash": "2224fa53fd3fdad05dbb297c94db1bcddc8790c6ac855e8abe228ebf03acae76"
+    },
+    "canvas-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "computedHash": "3fa7ea60170023ad8268bf9fd734ea75dd404279a2ef8ddf5abaa1102ad8e5f4"
+    },
+    "capacity-plan": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "operations/skills/capacity-plan/SKILL.md",
+      "computedHash": "ad8dc2975321fe5b50bc44ef1e66f65270b49d61d0958c91acbbaca55dd1c622"
+    },
+    "cardputer-buddy": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/cwc-makers/skills/cardputer-buddy/SKILL.md",
+      "computedHash": "769de30bec3e3f88898d070b96e1eeb77bc5df8816994b399de317e68abec49e"
+    },
+    "case-brief": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/case-brief/SKILL.md",
+      "computedHash": "d18ca9417ea06c1123be660fadbdfe160e32c45f80c826b508d4393246aff7d9"
+    },
+    "cash-flow-snapshot": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/cash-flow-snapshot/SKILL.md",
+      "computedHash": "62dcad7b41faf93c96b48d1e82409296a0dd49dde2ec163060e1ecf57dd2be0c"
+    },
+    "cease-desist": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ip-legal/skills/cease-desist/SKILL.md",
+      "computedHash": "37ea7971a42bd2d2cd46f857739799ef1c53dfcac83b2f25e5f606456698748b"
+    },
+    "change-request": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "operations/skills/change-request/SKILL.md",
+      "computedHash": "a456b886e80fbccfc198c54cded7110700b36fe52e1557cb673b6f5748ea5d97"
+    },
+    "choose-zoom-approach": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/choose-zoom-approach/SKILL.md",
+      "computedHash": "0a1c15ffea3fb66ea80cc3baab3a3485bfe7888c5536a64e41e065c7cc65a609"
+    },
+    "chronology": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/chronology/SKILL.md",
+      "computedHash": "70d08e90b1f9947a2a0d1a4826306461280c6510601f77bd4668fadd2dd45b05"
+    },
+    "claim-chart": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/claim-chart/SKILL.md",
+      "computedHash": "2a38d686d0bdf5e204381e18075967662bd6f6a6e23b352c9687e38f9251d249"
+    },
+    "claude-api": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/claude-api/SKILL.md",
+      "computedHash": "adf50b5ad4d1a4a1026455c77311fe56051d41912d2b5f7fc987f14eb4dfd4ba"
+    },
+    "claude-automation-recommender": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
+      "computedHash": "d8d53f9b67da49216256ed79ed38057ef1ee760bd499cf413107ae7504aedafd"
+    },
+    "claude-md-improver": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/claude-md-management/skills/claude-md-improver/SKILL.md",
+      "computedHash": "d6707ed0467d9664d0f9d2c44724c8fb1814475ec6d3c62a5d54bbbe807e0775"
+    },
+    "clearance": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ip-legal/skills/clearance/SKILL.md",
+      "computedHash": "560e635ca3125ac3e0ce998bb9a2b75970bd987897353cfa0a108ebe824dade9"
+    },
+    "client-comms-log": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/client-comms-log/SKILL.md",
+      "computedHash": "b7491e3d6ffe20f620d2cfef4fc8127a790387ca55d140ac01756e40e66c7912"
+    },
+    "client-intake": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/client-intake/SKILL.md",
+      "computedHash": "6856b4815db712009b42ad4aa4826b07950c1765d1dc000aab1966a2840176bf"
+    },
+    "client-letter": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/client-letter/SKILL.md",
+      "computedHash": "38c3fafb04b0c74024bdcaf6a28ce23fbafe757dd49f1f889c809e27d8b6d6ad"
+    },
+    "close-management": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "finance/skills/close-management/SKILL.md",
+      "computedHash": "773712041ca77f991649d13be25523bf17059de2a817c27f30ae2fdc52ed37dd"
+    },
+    "close-month": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/close-month/SKILL.md",
+      "computedHash": "281af6755a4728e3fd05600f8904a2b31c297ff86803ada00fa717ff5331dc8f"
+    },
+    "closing-checklist": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "corporate-legal/skills/closing-checklist/SKILL.md",
+      "computedHash": "da762ce8bff66d1613b16a78a37334a5bbe59ea1850596cfd2786f087245ea68"
+    },
+    "cocounsel-legal:deep-research": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "external_plugins/cocounsel-legal/skills/deep-research/SKILL.md",
+      "computedHash": "57015f1c32407aa0da252da55adc007367e3d4d2dbc1e2c22e226a16d5a9fd53"
+    },
+    "code-review": {
+      "source": "openai/codex",
+      "sourceType": "github",
+      "skillPath": ".codex/skills/code-review/SKILL.md",
+      "computedHash": "d1fb8a709a2feee3c6c81dccf247e6d820130dae66586ad6a8d3c369181a0da8"
+    },
+    "cold-call-prep": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/cold-call-prep/SKILL.md",
+      "computedHash": "a976700b81b3ca75b7fa58168182f3382eeb69bdc6f65bd06026036a558fe18d"
+    },
+    "cold-start-interview": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/cold-start-interview/SKILL.md",
+      "computedHash": "464a8d6b907e130fd12825dc63a35d9a7deea9f452fcae3734b64e325eda5c9e"
+    },
+    "command-development": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/plugin-dev/skills/command-development/SKILL.md",
+      "computedHash": "45f934e3be4f2c3f202a296e268dd61b7265894e2df54e9f00c418b9671848c8"
+    },
+    "comments": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "regulatory-legal/skills/comments/SKILL.md",
+      "computedHash": "52b6573a66e0558e68c84c96e580a82a343b7df2ee42505233e0cde9d3917330"
+    },
+    "comp-analysis": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "human-resources/skills/comp-analysis/SKILL.md",
+      "computedHash": "80e36f673ea23acc78413cd1e9f94ed112f9ba29e22e44dc24e526eef8bc9e1e"
+    },
+    "competitive-brief": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "marketing/skills/competitive-brief/SKILL.md",
+      "computedHash": "5cbd5b8ad2d9234fba1a149ad90e2889539e3f74d2cc66710f0bf92c23c9de3f"
+    },
+    "competitive-intelligence": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "sales/skills/competitive-intelligence/SKILL.md",
+      "computedHash": "ab05e382d9c42e8ea630aa64b2f479cbc04887ed0707a4eec3f7b40a853f50a2"
+    },
+    "compliance-check": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "legal/skills/compliance-check/SKILL.md",
+      "computedHash": "50e71fe4c80639e4f7815d9f10cf8e677a1a30c82bdd68db2b071f2ab2f0e655"
+    },
+    "compliance-tracking": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "operations/skills/compliance-tracking/SKILL.md",
+      "computedHash": "a9a82d24c26a0896ad00915ead908045156713256f4cc2796207078df22256c3"
+    },
+    "compose-outreach": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/common-room/skills/compose-outreach/SKILL.md",
+      "computedHash": "7c1a4a1e24947e02261dc44b775d2b1582aecc506b1c4dea4d83778e3e98f502"
+    },
+    "configure": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "external_plugins/discord/skills/configure/SKILL.md",
+      "computedHash": "57c433ed8ec92db936af0b43bde7f98b49b040518893dfe88ffe28771a884f69"
+    },
+    "contact-research": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/common-room/skills/contact-research/SKILL.md",
+      "computedHash": "5d796e84502e9efe52c6763e7e9d5baeb93866169aa03b77106f82d52c17b5be"
+    },
+    "content-creation": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "marketing/skills/content-creation/SKILL.md",
+      "computedHash": "012ed09d491de22ef3d2697e7f268597353711b8c17d72ce013c4a6e396df970"
+    },
+    "content-strategy": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/content-strategy/SKILL.md",
+      "computedHash": "51aac4eccf14631c18d5a638e652b64cdaeb37d40757e3b5b6edf9a6029561b7"
+    },
+    "contract-review": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/contract-review/SKILL.md",
+      "computedHash": "c4ab3ecea87ba8d5ac23cdfd72d308374d0ecd40350bc03d333efed96c1e8a6e"
+    },
+    "cowork-plugin-customizer": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "cowork-plugin-management/skills/cowork-plugin-customizer/SKILL.md",
+      "computedHash": "8b5c76dd06878d38a13173bed522ce9a35e0030e0ea443928e090fef97e30085"
+    },
+    "create-an-asset": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "sales/skills/create-an-asset/SKILL.md",
+      "computedHash": "24007eb75210c0e20add8f61db29713f71eee14f7edf9334e41359b58533a373"
+    },
+    "create-cowork-plugin": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "cowork-plugin-management/skills/create-cowork-plugin/SKILL.md",
+      "computedHash": "226fbccc6232171c2073ff57e58ca62410a06976dd685f3319cfa0c2adc9cb49"
+    },
+    "create-viz": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "data/skills/create-viz/SKILL.md",
+      "computedHash": "fba08bfbed7bad31c794169dcde5de9fbc5fdf2307ac00d81832092613a4b079"
+    },
+    "crm-cleanup": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/crm-cleanup/SKILL.md",
+      "computedHash": "76140611b6fcbbba94e85bf9439687307c45b9d00ab25a8c175eaf3be093d3e9"
+    },
+    "crm-maintenance": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/crm-maintenance/SKILL.md",
+      "computedHash": "683d8f5d185d13b08d19ca9245f4662a00d5239efd9bc26778a64a40468c0070"
+    },
+    "customer-escalation": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "customer-support/skills/customer-escalation/SKILL.md",
+      "computedHash": "1282a97480e342c8ed5e436e37a829d97ea806c1b9488ea2b10638f255f6c4c2"
+    },
+    "customer-pulse": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/customer-pulse/SKILL.md",
+      "computedHash": "7082dd7150e02dfe1f0e9bd2746030268c923ffbae268c024934ba6b977aad7d"
+    },
+    "customer-pulse-check": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/customer-pulse-check/SKILL.md",
+      "computedHash": "9029698dc4c0a7b3a5be39877c492aceeae56c8cdab13294f32d3a2cd3a9535f"
+    },
+    "customer-research": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "customer-support/skills/customer-research/SKILL.md",
+      "computedHash": "23e4520e13c38298bf18358362ade60e8751973253a687528192f4b4b48bcf05"
+    },
+    "customize": {
+      "source": "anthropics/defending-code-reference-harness",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/customize/SKILL.md",
+      "computedHash": "05cc508ea33e583b171a78cad311912681cc337876e0c804220ae1bf823254f4"
+    },
+    "daily-briefing": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "sales/skills/daily-briefing/SKILL.md",
+      "computedHash": "3f86afd9b78499d21b59efecad2e8c04a47b4b0fff1280acaf33a0f9b6e44f9a"
+    },
+    "data-context-extractor": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "data/skills/data-context-extractor/SKILL.md",
+      "computedHash": "63976ecbf43333889258d3cb1395c7ba3eb5a9f27b3f28459e5c0d79a2bbfed6"
+    },
+    "data-visualization": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "data/skills/data-visualization/SKILL.md",
+      "computedHash": "64055493de5ff4afed716cc871018cf6e020338b76d3e7ed5c2985707cb43cec"
+    },
+    "deadlines": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/deadlines/SKILL.md",
+      "computedHash": "21c59a5466dcdf7115341d738bc933498b1bcdfa7635b0f86572793d6d95f8b1"
+    },
+    "deal-team-summary": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "corporate-legal/skills/deal-team-summary/SKILL.md",
+      "computedHash": "54fd59a5c2e99b4f61a7778cbd9e63b3500725777f023c09c32a0360e24c69a7"
+    },
+    "debug": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/debug/SKILL.md",
+      "computedHash": "2406a53ec026e905f3edabfee71004ac480649c6d153ac0d09472eaf79028996"
+    },
+    "debug-zoom": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/debug-zoom/SKILL.md",
+      "computedHash": "35005175e89631c2de4f899defa2866c0dc533a4a7e2c68880f6eda5371c24b7"
+    },
+    "debug-zoom-integration": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/debug-zoom-integration/SKILL.md",
+      "computedHash": "c65b269311a7c0a05622efcdb9a8ed2e40e871f5e0e48c996e0dae41b44d39f4"
+    },
+    "demand-draft": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/demand-draft/SKILL.md",
+      "computedHash": "95f5611b8c55715f2a7d3e6f34fc47fd51f3c0878ecc64dfce78302d6a8502d3"
+    },
+    "demand-intake": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/demand-intake/SKILL.md",
+      "computedHash": "85e5b03c2e6d5b6770b54fbc3607264c78515d754183099d515052ccabac0280"
+    },
+    "demand-received": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/demand-received/SKILL.md",
+      "computedHash": "484e1a91467a7e8991530fc53de1f4acdbcd9a7b4a63b7d7275baa063147d1fe"
+    },
+    "deploy-checklist": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/deploy-checklist/SKILL.md",
+      "computedHash": "7d123150a37b0010cf7158de6ddd64863ec64e7af08ed4e58a54decca9911006"
+    },
+    "deposition-prep": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/deposition-prep/SKILL.md",
+      "computedHash": "2e419a362a01e034ec7077c1537a1d4440e5a4ac7faf393549bc0e7ee59ed76a"
+    },
+    "design-critique": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "design/skills/design-critique/SKILL.md",
+      "computedHash": "55100e100ac2789175128df2899e8ace3c8732300cd2719df26c57b13e391ff8"
+    },
+    "design-handoff": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "design/skills/design-handoff/SKILL.md",
+      "computedHash": "3fda0bed51f3aa3ff110cd517388b0b9afa77f6f568700ab9ddbaa5148ae8903"
+    },
+    "design-mcp-workflow": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/design-mcp-workflow/SKILL.md",
+      "computedHash": "50c4dbff3f6f6c335267bf085cb3946af338a47f65d7b5132911d6e666209358"
+    },
+    "design-system": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "design/skills/design-system/SKILL.md",
+      "computedHash": "83a5c0b188fd242ee36817e0fd18c603654b2bd5227bf1ba5fc80af1d706ff8f"
+    },
+    "digest": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "enterprise-search/skills/digest/SKILL.md",
+      "computedHash": "8d78d1a0e2fcc70ad22cfc6e8e6ccc13c6bb9bac9f70963648a17f25b4d3e8ba"
+    },
+    "diligence-issue-extraction": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "corporate-legal/skills/diligence-issue-extraction/SKILL.md",
+      "computedHash": "65ff0c539d296160185e3d1dc2f54d9748aa78c58b68ea3a17eea18a4628c26b"
+    },
+    "disable": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-builder-hub/skills/disable/SKILL.md",
+      "computedHash": "7da4d93dace7deed197acf64cae2d1e15be254e70313dfd51548ca83657285e1"
+    },
+    "discover-brand": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/brand-voice/skills/discover-brand/SKILL.md",
+      "computedHash": "76ef6eb240ee986fa3909f6c8e26516d1b2f7ea9004cfaa7978374ebc586124b"
+    },
+    "doc-coauthoring": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/doc-coauthoring/SKILL.md",
+      "computedHash": "b964e4c3ffe13f66f76dd7919073e60c7aec622cd8a8363bb36323188100cf8e"
+    },
+    "documentation": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/documentation/SKILL.md",
+      "computedHash": "c24a1672a7edad51225859d6549d9a61892f704a4527a65ce3cddd913ca04550"
+    },
+    "docx": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/docx/SKILL.md",
+      "computedHash": "6962db07127ee540a56e4677f65576d0727668a1d67f7da8bc978f10791c2bfe"
+    },
+    "dpa-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "privacy-legal/skills/dpa-review/SKILL.md",
+      "computedHash": "a6cbe0b7cd8953dc100b1c7cbfb1480cbbbc34b6c836388f344b58df52cc9cda"
+    },
+    "draft": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/draft/SKILL.md",
+      "computedHash": "0ee62b25e93344b239fbd95a5352bae9e534a960ccd7ed309ac7ca26b24438f6"
+    },
+    "draft-content": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "marketing/skills/draft-content/SKILL.md",
+      "computedHash": "0387c1d6dece22365c092d0c695611af0e2241b60f3e1d635a80145e4b4fc5a7"
+    },
+    "draft-offer": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "human-resources/skills/draft-offer/SKILL.md",
+      "computedHash": "c93c31486ae40be05b083c8879c455cfbec7a46d1158552f0908fbaf72b0b1c4"
+    },
+    "draft-outreach": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "sales/skills/draft-outreach/SKILL.md",
+      "computedHash": "467cadcfce18bf640ba519a3bd21d1a0caf69ef944dae4e0b425006122475436"
+    },
+    "draft-response": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "customer-support/skills/draft-response/SKILL.md",
+      "computedHash": "7dfb7b4ad502a252009afa61461e6d780599428a419063140a85730d9036073b"
+    },
+    "dsar-response": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "privacy-legal/skills/dsar-response/SKILL.md",
+      "computedHash": "d87735a38a8b17bbcc86172324a0c5040182b923d899046e12d4bcbc6f72de72"
+    },
+    "email-sequence": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "marketing/skills/email-sequence/SKILL.md",
+      "computedHash": "7a89a7aeaf0ba16756cd0150b99e72efcaf22c8fbdb53c7ae484527874a4b258"
+    },
+    "enrich-lead": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/apollo/skills/enrich-lead/SKILL.md",
+      "computedHash": "dc68130354a31ecdda7e1510da34c59bcd4a49e1b9cbac7a2dcb2e19300f011c"
+    },
+    "entity-compliance": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "corporate-legal/skills/entity-compliance/SKILL.md",
+      "computedHash": "3dec6516e367d9f902f3837f706f0d4009975acfbf5bf7da1be8a05c86608934"
+    },
+    "escalation-flagger": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/escalation-flagger/SKILL.md",
+      "computedHash": "773c6b051c905f4914140903ac2382112bd9a874bf4c53f57d6707c7d54aaead"
+    },
+    "exam-forecast": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/exam-forecast/SKILL.md",
+      "computedHash": "e3464833d65d2e82cecb260e076f4d6f6200b45464d36a4007d0859c1a300925"
+    },
+    "expansion-kickoff": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/expansion-kickoff/SKILL.md",
+      "computedHash": "005863b36559bf7c61bd2ac4f682d3c6375828462889bd21e11f1d30dc493fb0"
+    },
+    "expansion-update": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/expansion-update/SKILL.md",
+      "computedHash": "b8252ee35c44d09329eedc70637dc6911f189543353d70a1ceb187fe075dadcf"
+    },
+    "explore-data": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "data/skills/explore-data/SKILL.md",
+      "computedHash": "eeb0f7d4b8a834f773253a3038ca41b38b5ce2c1706dd0a4f3f7b4a38ce819e3"
+    },
+    "feature-risk-assessment": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "product-legal/skills/feature-risk-assessment/SKILL.md",
+      "computedHash": "def1b72c00ae2f9b62bf9609bc36a63a2ce611751bb5195aa9971faf59c830e7"
+    },
+    "financial-statements": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "finance/skills/financial-statements/SKILL.md",
+      "computedHash": "252a36fa8318064a7e875532910dbf775ffb608ad511329b83d6b0c294381ba3"
+    },
+    "flashcards": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/flashcards/SKILL.md",
+      "computedHash": "1b11c8bf5e19d13b8dd39960ab4d352ffe527f392cfa54579b83d73b0a9c783d"
+    },
+    "forecast": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "sales/skills/forecast/SKILL.md",
+      "computedHash": "3fa393866339d2a32ffc1ba59448b19985e3eb765bb8972fecb3d6cd1194ca37"
+    },
+    "form-generation": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/form-generation/SKILL.md",
+      "computedHash": "262096f1e7cdca426417bb05786a9464e60a2065993f6f064515414c02f68991"
+    },
+    "friday-brief": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/friday-brief/SKILL.md",
+      "computedHash": "b29482c30d289218e65fe64b9bed4f3178c3a9c74b0eec52ffb9d1cc2692cc9c"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "4eabc66183767153e404b39d1b839b1c37f2d82d86f0a0d7e880a579d8d62336"
+    },
+    "fto-triage": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ip-legal/skills/fto-triage/SKILL.md",
+      "computedHash": "7ab8daa01c23286f27ddca6d979e31987e8cd4c8b2b885261d277d8c1138eae5"
+    },
+    "gap-surfacer": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "regulatory-legal/skills/gap-surfacer/SKILL.md",
+      "computedHash": "65cf2ceaad253c3b662a05c7a92819d444a98a2ed7a9f163785c900e4ded10ef"
+    },
+    "gaps": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "regulatory-legal/skills/gaps/SKILL.md",
+      "computedHash": "efe5594a0006ab50d74239a7588b5230b55c63ea97d52e757be91ad1004053f5"
+    },
+    "guideline-generation": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/brand-voice/skills/guideline-generation/SKILL.md",
+      "computedHash": "1a0d19237b0aaf99647b00ed4f15bc32f81f3e5d3d00472dd3a64c3af6dc312d"
+    },
+    "handbook-updates": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/handbook-updates/SKILL.md",
+      "computedHash": "0b5bdb401f829cec05c6d0b77840769aa7d31a1219a243be3ae33f44143dba60"
+    },
+    "handle-complaint": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/handle-complaint/SKILL.md",
+      "computedHash": "b5e4a8b2dae22487f7f69bcbfdcc0ef30263af393627beeac1c1cfd57b2d25f1"
+    },
+    "hiring-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/hiring-review/SKILL.md",
+      "computedHash": "483a22e9b66263e0d48851aba1bc829ca2bef8ce2518a7ea117c89b2830d53df"
+    },
+    "hook-development": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/plugin-dev/skills/hook-development/SKILL.md",
+      "computedHash": "7bda9057df5162ac7a141dab5d5b4876c2fa37516eb757f3efc6f7dcebe73aa2"
+    },
+    "incident-response": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/incident-response/SKILL.md",
+      "computedHash": "7bca2a38e630dae90f022997b6a50754f6e9d83ca85f9134f677cfcde9c703a6"
+    },
+    "infringement-triage": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ip-legal/skills/infringement-triage/SKILL.md",
+      "computedHash": "ac209c4b26dd47dd62a15193a395b37c851d408c3589659ebfba73d16f2c7433"
+    },
+    "instrument-data-to-allotrope": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "bio-research/skills/instrument-data-to-allotrope/SKILL.md",
+      "computedHash": "b04fcbebc675d31fbb75f42f22dd83a0d31da5c314ec1cd5ed90b459be8757b4"
+    },
+    "integration-management": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "corporate-legal/skills/integration-management/SKILL.md",
+      "computedHash": "f2880b239c9a21231425951e8c47cbacf1438b6cc4793a354169e73bc7ab7f4b"
+    },
+    "internal-comms": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/internal-comms/SKILL.md",
+      "computedHash": "0bdc8867452b7ab9ef6167f6b0db2025ce5fb03773d3f85efcef2dfeb9d4976d"
+    },
+    "internal-investigation": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/internal-investigation/SKILL.md",
+      "computedHash": "74ef73c18276636c74bafe73b4e2f7024f7e0d5f0a8b78f6187b5265e2a02756"
+    },
+    "international-expansion": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/international-expansion/SKILL.md",
+      "computedHash": "69c839200ca6171243132a5b81261f0fcc4c418ec94aac11c53d03e9b02346ba"
+    },
+    "interview-prep": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "human-resources/skills/interview-prep/SKILL.md",
+      "computedHash": "3cfa3e2c39aea3791851f18ed88d1f2db51f9a59e8373bf898a35f3ed416621a"
+    },
+    "invention-intake": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ip-legal/skills/invention-intake/SKILL.md",
+      "computedHash": "419277da4fbb4f6228e519ae4dc7fd23b8196f5cc058359e3f5f2b887a89ec92"
+    },
+    "investigation-add": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/investigation-add/SKILL.md",
+      "computedHash": "78247b750a78c1fc89170a66ae92cb336a9a51ec8c042d7d39bd44de1bace913"
+    },
+    "investigation-memo": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/investigation-memo/SKILL.md",
+      "computedHash": "26ea58c017a39da5f07edae816b8cfe6a21ef561b0f258b6dc8efa779445425c"
+    },
+    "investigation-open": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/investigation-open/SKILL.md",
+      "computedHash": "0e72dacf961829b87e27b2157ac19de3314d90d1831f04ee7582b611449fad01"
+    },
+    "investigation-query": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/investigation-query/SKILL.md",
+      "computedHash": "5fb4d4c102f52b84fe79ad6d5ec0942e7539a08ec3bb8fc4b85a014cc84d540f"
+    },
+    "investigation-summary": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/investigation-summary/SKILL.md",
+      "computedHash": "64e1973e4f367391176f8d5888a079e8b63c457011ab20b3f7d49bfde0da8bf0"
+    },
+    "invoice-chase": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/invoice-chase/SKILL.md",
+      "computedHash": "217c6a2cad42062e03318729bc3a252e48e2580b603f3ce908c65de392750d57"
+    },
+    "ip-clause-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ip-legal/skills/ip-clause-review/SKILL.md",
+      "computedHash": "04b06ec8170e58bb418c7573e7f0b54acfc8be749d637ab41ed462be06898b81"
+    },
+    "irac-practice": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/irac-practice/SKILL.md",
+      "computedHash": "673a5fc2c880bdd6e763a6da471607266d75052c8787bf9b3ec2e230f1af910d"
+    },
+    "is-this-a-problem": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "product-legal/skills/is-this-a-problem/SKILL.md",
+      "computedHash": "31b2f8c3ee5436d728e4b3f5602ba54955c20a1ec75a2765e1e70e3ab51a3dfc"
+    },
+    "job-post-builder": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/job-post-builder/SKILL.md",
+      "computedHash": "db17b4c083ec5cb323f6558bb5216365514186ffbd9a820b183d0ad525c72c96"
+    },
+    "journal-entry": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "finance/skills/journal-entry/SKILL.md",
+      "computedHash": "478e7c8da653606e76d509a46f31021c5d6b0b9cc79821b76562f450ab42cef7"
+    },
+    "journal-entry-prep": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "finance/skills/journal-entry-prep/SKILL.md",
+      "computedHash": "315b13a894377b49ad598b0c3a708a3553bd14f4047c4e5bbc92d551e4ff4c26"
+    },
+    "kb-article": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "customer-support/skills/kb-article/SKILL.md",
+      "computedHash": "2e8955207e6d2269eb275e832070a5fa0cf528f40b04aea220acf35b9c4f20ed"
+    },
+    "knowledge-synthesis": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "enterprise-search/skills/knowledge-synthesis/SKILL.md",
+      "computedHash": "f29d24bcd35f531c539a1f67f5cee3a525466ce9d10cffa53524a02fe4506feb"
+    },
+    "launch-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "product-legal/skills/launch-review/SKILL.md",
+      "computedHash": "38626b5f2a657ae064f7b48b4d4d5d6c3306466b2088fa14f6106018ece7a100"
+    },
+    "lead-triage": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/lead-triage/SKILL.md",
+      "computedHash": "6c3d16278ecb87c0e425885f23d485e5b84a63c0d974e31eb0f6f2b358888e15"
+    },
+    "leave-tracker": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/leave-tracker/SKILL.md",
+      "computedHash": "b5269c7779a4a6aee7f7fbacf9b7de5ebd7d25db80e671610ce1ac8f49490416"
+    },
+    "legal-hold": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/legal-hold/SKILL.md",
+      "computedHash": "1e8037027e5cbbf43ada9b0fe28454cba33d67ee7483d42822436a307a3355d3"
+    },
+    "legal-response": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "legal/skills/legal-response/SKILL.md",
+      "computedHash": "76c9c592acf53d8d9ec6d870acb4a886f8cf2f30f9181f9ad64ae81c967d87aa"
+    },
+    "legal-risk-assessment": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "legal/skills/legal-risk-assessment/SKILL.md",
+      "computedHash": "fbc4dffe38a8b8d59ccee1d016654497dc1d9f2f4ceb5ca632dcb4715d22c07f"
+    },
+    "legal-writing": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/legal-writing/SKILL.md",
+      "computedHash": "a64d83fa68da47f168a6796ada0e7249b0eff25534b387582d074fd3c24f12aa"
+    },
+    "log-leave": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/log-leave/SKILL.md",
+      "computedHash": "0e12f74ca42070e78362152ea76e142db3ac63abc72055b23c0e9babffa0656c"
+    },
+    "m5-onboard": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/cwc-makers/skills/m5-onboard/SKILL.md",
+      "computedHash": "213795eb11869200c6fdd74c1376adedaf1034200efe0f208d19f20cfda7f9ce"
+    },
+    "margin-analyzer": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/margin-analyzer/SKILL.md",
+      "computedHash": "0a3b1f47a2d16cf18188e3254fc884dd0d58b7e586fc98b181a69028410f31d0"
+    },
+    "marketing-claims-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "product-legal/skills/marketing-claims-review/SKILL.md",
+      "computedHash": "cf7d30966cd5424a87230b0efc86a096a52a0f59685d7e54bcde8c53adbcc6a9"
+    },
+    "material-contract-schedule": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "corporate-legal/skills/material-contract-schedule/SKILL.md",
+      "computedHash": "1458a0313e64ab19e0f1bae91937aa3991b5ce0b8825a18e683d71bc4e025320"
+    },
+    "math-olympiad": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/math-olympiad/skills/math-olympiad/SKILL.md",
+      "computedHash": "5c1683e1b33dfe1d493cf5c68aa8dd8e2a8b3bb9e2681bfa94c11d1f84966d25"
+    },
+    "matter-briefing": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/matter-briefing/SKILL.md",
+      "computedHash": "8e6fc0b6b16c202449eee96f653aec331b089d93724a7e9c60605898f7cea399"
+    },
+    "matter-close": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/matter-close/SKILL.md",
+      "computedHash": "1a6922ef1eb3e13bfc24abe2d49cea0dbd9b633d4f2111e928a1a7dc1dfd3113"
+    },
+    "matter-intake": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/matter-intake/SKILL.md",
+      "computedHash": "f991859bb81736af1cbba5c98e59108fafc1c50c8cde7c729b9a68e4cd9c7478"
+    },
+    "matter-update": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/matter-update/SKILL.md",
+      "computedHash": "e5b39159908216b1098fd9eda6b675b4b5734dc50a14761162e072d4d5e7a5b9"
+    },
+    "matter-workspace": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/matter-workspace/SKILL.md",
+      "computedHash": "b0866455f2753c9d9a76c95bec4c9dee394a2c6c8545c78ba5bc192cbcb9a151"
+    },
+    "mcp-builder": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/mcp-builder/SKILL.md",
+      "computedHash": "826e46adf81e1372282e205c34e1a2ee876e72148007726e4a2512599d2fef7b"
+    },
+    "mcp-integration": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/plugin-dev/skills/mcp-integration/SKILL.md",
+      "computedHash": "b2d798c608538e611b3c64aa5941a18822f5c4cf5b42fea3d32ea5cd37c664a9"
+    },
+    "meeting-briefing": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "legal/skills/meeting-briefing/SKILL.md",
+      "computedHash": "be14297008437408fc23e249da0e3c80373f0db38abbd66623e64485177352f7"
+    },
+    "memo": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/memo/SKILL.md",
+      "computedHash": "7c0f20819d1239dc860c6ba7dbc9d0a6dcbc4d4d4fbfc6f5f7aee01cf194bb46"
+    },
+    "memory-management": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "productivity/skills/memory-management/SKILL.md",
+      "computedHash": "8178769b6efe5ef38b1e0eeea682b83ff79a1e3b93acb96aa203ebcfb96d9b98"
+    },
+    "metrics-review": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "product-management/skills/metrics-review/SKILL.md",
+      "computedHash": "0269cca2b8f64ba2cb3341f723a5c38f2ff29ea62b538f0bdded5e1be35514d6"
+    },
+    "migrate-radix-to-base": {
+      "source": "shadcn/ui",
+      "sourceType": "github",
+      "skillPath": "skills/migrate-radix-to-base/SKILL.md",
+      "computedHash": "e1f2030ee5059be3dff0812ca0e4b995ee9fa3132176f049ebe6c90346a6755e"
+    },
+    "monday-brief": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/monday-brief/SKILL.md",
+      "computedHash": "18dd2340da268506740f5c1b4c3405e56b1e1165cb070599bb4fe023da386297"
+    },
+    "month-end-prep": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/month-end-prep/SKILL.md",
+      "computedHash": "84e672d440772c8e183f2a3951a16fa15984e8c25face11c5a9d461ba27b49a7"
+    },
+    "month-heads-up": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/month-heads-up/SKILL.md",
+      "computedHash": "ee332e335638ef06d099df5a062a0d532a0767c35a5d024f2beade81393c32a2"
+    },
+    "nda-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/nda-review/SKILL.md",
+      "computedHash": "8004d785dcebb93a029af291a022125a66c1573aad9b57c1d42b78f245c15923"
+    },
+    "nextflow-development": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "bio-research/skills/nextflow-development/SKILL.md",
+      "computedHash": "004d1fc7a2afdb3cb1be8e0944f3322ccfae4805f5d4eb27ed762cbd99c8cccd"
+    },
+    "oc-status": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/oc-status/SKILL.md",
+      "computedHash": "e5f122ffc7800e046a9cc9d9f902d48cd94c696690b0357584b1be17a1020579"
+    },
+    "onboarding": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "human-resources/skills/onboarding/SKILL.md",
+      "computedHash": "300a5b8a14ac2bcc86f72f00fc0fcaaf7d36e4b3411ca40564dbe1ee763c2b5e"
+    },
+    "org-planning": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "human-resources/skills/org-planning/SKILL.md",
+      "computedHash": "fa5bb5a1c6cb4646ef49aaa42036283e05a9e720b48932eaf5c938391e8995e7"
+    },
+    "oss-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ip-legal/skills/oss-review/SKILL.md",
+      "computedHash": "c5359f29d820451707feddf3f007da283f8e4c9109eb59440cc9be5ea1b4fc1e"
+    },
+    "outline-builder": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/outline-builder/SKILL.md",
+      "computedHash": "eb7bd3b83ed676a901bdbafa0a59142a5786de8acee8daa6f2e48e3c29562cad"
+    },
+    "patch": {
+      "source": "anthropics/defending-code-reference-harness",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/patch/SKILL.md",
+      "computedHash": "bac50ee5c75b44b6d3bb9a1f629ced45a92e565e2b8dc4af866eae73f6d37d8e"
+    },
+    "pdf": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/pdf/SKILL.md",
+      "computedHash": "cfbc539377088ca7e44a813b30c306327385bbd973cd7a721e1743f60837dd62"
+    },
+    "people-report": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "human-resources/skills/people-report/SKILL.md",
+      "computedHash": "da829ef263de824ee5e9fdd30110638b6ba4304464b6be723a7c89de0ab7f8ae"
+    },
+    "performance-report": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "marketing/skills/performance-report/SKILL.md",
+      "computedHash": "10cabcb049c9305306a1cfce1960ad20fc5d44557779214f7d1bd726b57c4d9e"
+    },
+    "performance-review": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "human-resources/skills/performance-review/SKILL.md",
+      "computedHash": "ba920829092719e7ade6fba0412b7eeca89899facd979498762536b4bc162027"
+    },
+    "pia-generation": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "privacy-legal/skills/pia-generation/SKILL.md",
+      "computedHash": "0c3f8a1c12c966a649938c9c9908cb5641f44ffd65e77015839f71957f845ed7"
+    },
+    "pipeline-review": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "sales/skills/pipeline-review/SKILL.md",
+      "computedHash": "5db1d361a52045fde76d7ea903f79d4ff0a341d63d1fabfe699f1dfb0378cecf"
+    },
+    "plain-language-letters": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/plain-language-letters/SKILL.md",
+      "computedHash": "0baeacdd693a753f03f2412aa99b44f3cd2df58b444bbd7d26ca55819d70df63"
+    },
+    "plan-payroll": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/plan-payroll/SKILL.md",
+      "computedHash": "dae7c489476904564f8fc85b7f92a82b7e69f8f5d07dbb8fa6dcd11959e5a063"
+    },
+    "plan-zoom-integration": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/plan-zoom-integration/SKILL.md",
+      "computedHash": "85e186145897bf7cbd53fdd071eac187b843dc803aaa7ca9a8ebc7c9508f38d7"
+    },
+    "plan-zoom-product": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/plan-zoom-product/SKILL.md",
+      "computedHash": "dca75fc148d0e6fa4bc4e24600e2b91c889e9ee216623f593b59ca00fee9a80c"
+    },
+    "playground": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/playground/skills/playground/SKILL.md",
+      "computedHash": "a499ef286b1bcda80afe4de53b2d0a5a84c317c11cfdafc2af6e53985c77940d"
+    },
+    "plugin-settings": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/plugin-dev/skills/plugin-settings/SKILL.md",
+      "computedHash": "39f295af247420627c1fd06d7dd9659c461b87f0bb0b5ed718fc4f23c3a25af2"
+    },
+    "plugin-structure": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/plugin-dev/skills/plugin-structure/SKILL.md",
+      "computedHash": "1fd8152a20ae6b51e75064619cdf87db5d487c8514506774c66d2708001148a9"
+    },
+    "policy-diff": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "regulatory-legal/skills/policy-diff/SKILL.md",
+      "computedHash": "e4587775e732f3f1239b68d25425895c582fd1426976e0738d7ac04d5ccc6c3e"
+    },
+    "policy-drafting": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/policy-drafting/SKILL.md",
+      "computedHash": "f60eb3fc7951a9ad0597ec99b75050c900d4d239691eb6763da8131d50f5e668"
+    },
+    "policy-lookup": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "human-resources/skills/policy-lookup/SKILL.md",
+      "computedHash": "9c42570c7e8962397c392f74702a03a09e47e48fa0bc5d08a10ae9b8c33c1bcc"
+    },
+    "policy-monitor": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "privacy-legal/skills/policy-monitor/SKILL.md",
+      "computedHash": "1699e77a48d3b86ed1e7c7038404fefd4d197869f7dbea937d8ca17f39949509"
+    },
+    "policy-redraft": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "regulatory-legal/skills/policy-redraft/SKILL.md",
+      "computedHash": "65db222ebc6099ce8c9447c94696e5274456f33a7364a14fd46211ffbdcd4550"
+    },
+    "policy-starter": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ai-governance-legal/skills/policy-starter/SKILL.md",
+      "computedHash": "e6d3117e8c32ecd16d17286aec837bdf362047c67bdbf6ab85645ade8bfbac6b"
+    },
+    "portfolio": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ip-legal/skills/portfolio/SKILL.md",
+      "computedHash": "6badc14dff9943ad7ac8bd70f72b98bd86919c5c3e76d1eeec1c7211ad176f45"
+    },
+    "portfolio-status": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/portfolio-status/SKILL.md",
+      "computedHash": "2c3fb80e43652eb6643c6640e984ce9f8c20c88adcd66b00eff64b24cd10dac9"
+    },
+    "pptx": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/pptx/SKILL.md",
+      "computedHash": "6b8b859d26f93aa059c9870d1ab76b44ab69e3d6757ce4a03cc94cb760888073"
+    },
+    "price-check": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/price-check/SKILL.md",
+      "computedHash": "554e57351ca51e1e5998be6ab9fd321657f3902468b7aa48a97063fd29c023e9"
+    },
+    "privilege-log-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/privilege-log-review/SKILL.md",
+      "computedHash": "6aac482485364242991df53f1ab9c510f59b0918b3fca51474425328b1ad5112"
+    },
+    "probe-sdk": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/probe-sdk/SKILL.md",
+      "computedHash": "d72d1341e22fee46416b230ed706533bff6df6d833ad139f9058e9f4fd1a87bd"
+    },
+    "process-doc": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "operations/skills/process-doc/SKILL.md",
+      "computedHash": "04956e2e722a8a524caf087ef90e233f4da8e285b3904372808fb6aae8ffabb4"
+    },
+    "process-optimization": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "operations/skills/process-optimization/SKILL.md",
+      "computedHash": "e7e7c31539a387cbbb6f74a5d7180bdc3f8e243dec5e6aa476a08b961ddf5917"
+    },
+    "product-brainstorming": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "product-management/skills/product-brainstorming/SKILL.md",
+      "computedHash": "37ee877a45c2dba5a5f68d51bed1593d421ece51db81fcf14f7ffb22ce74710e"
+    },
+    "project-artifact": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/project-artifact/skills/project-artifact/SKILL.md",
+      "computedHash": "c67fb1b1fba81ffe4cca90d5dee1d9e720aa5eb8046ae905ead4a74e6d224cae"
+    },
+    "prospect": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/apollo/skills/prospect/SKILL.md",
+      "computedHash": "cdcc9a727713a56b0e2d6dfd4772ef4c82bfecdb5a8da97e61366f0afeb799a8"
+    },
+    "quarterly-review": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/quarterly-review/SKILL.md",
+      "computedHash": "8098e16c2b2daddfbd2142e63cc5dc2ac65eb0e0319871c5813eff6d53e91027"
+    },
+    "quickstart": {
+      "source": "anthropics/defending-code-reference-harness",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/quickstart/SKILL.md",
+      "computedHash": "c091e161f59435b087c955804df56b45d809856b6b690e4a99d13fded1ce0b43"
+    },
+    "ramp": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/ramp/SKILL.md",
+      "computedHash": "cb438c0009e9b1e41de0a098bb8b1c76866885a1edb2ca69cfebdbdc6bfc572d"
+    },
+    "reconciliation": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "finance/skills/reconciliation/SKILL.md",
+      "computedHash": "554678d84090b2435035a2a2a714d7da691f2752abbbddce3f01b8f6d1ed941e"
+    },
+    "recruiting-pipeline": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "human-resources/skills/recruiting-pipeline/SKILL.md",
+      "computedHash": "42e9ce796753be359cb513676d567a0029d793ca5b6a12080d29d947b1f5f9fd"
+    },
+    "reg-feed-watcher": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "regulatory-legal/skills/reg-feed-watcher/SKILL.md",
+      "computedHash": "260e8b5b7322ed8fac1e9ca533982c56368256232634a654d632eace1fe9d0ab"
+    },
+    "reg-gap-analysis": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "privacy-legal/skills/reg-gap-analysis/SKILL.md",
+      "computedHash": "1c6626a3828b4f184798701bf4938a46743120ba87be2ac5dd453a94bd1b9c76"
+    },
+    "registry-browser": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-builder-hub/skills/registry-browser/SKILL.md",
+      "computedHash": "0ec8a34d24b43b6b8d7f6fe61b9037adfce4f4802cccad5723646095adfb00ed"
+    },
+    "related-skills-surfacer": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-builder-hub/skills/related-skills-surfacer/SKILL.md",
+      "computedHash": "ead18144f425e2273884f11e5d131c16098ab11c54b9a7e5fcf9c165c72b37b6"
+    },
+    "renewal-tracker": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/renewal-tracker/SKILL.md",
+      "computedHash": "be59f84218677da302c4e448693818637cbb32701e4493ff004ce43c29ca6f51"
+    },
+    "research-start": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/research-start/SKILL.md",
+      "computedHash": "e7956a749298a8a0a2ec97ca4c2265f46ecd1d7bbd17b0789b3e505fab58453e"
+    },
+    "research-synthesis": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "design/skills/research-synthesis/SKILL.md",
+      "computedHash": "b5974ce5ef910c9ce4061f5b123e3058afc1229102ad727e4e765048bc0d908a"
+    },
+    "review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/review/SKILL.md",
+      "computedHash": "d1cc4b83559f1c0e5dc881c5db60d4157a848f07f43c1d36a1bf1322838f1877"
+    },
+    "review-contract": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "legal/skills/review-contract/SKILL.md",
+      "computedHash": "af4605b5ed7607547961c6965a8d6b0d23759d33e253dee5ceabb11a1b559080"
+    },
+    "review-proposals": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/review-proposals/SKILL.md",
+      "computedHash": "f3c43863bc2ae066aafbc2d92a8e7b39e1fb0198e16f6e3f6193a3a42f8e6c8a"
+    },
+    "risk-assessment": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "operations/skills/risk-assessment/SKILL.md",
+      "computedHash": "8b96b86e6700871c9c88f0576add441f6a74df35445d5a67619a896a6f700d51"
+    },
+    "rivet-sdk": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/rivet-sdk/SKILL.md",
+      "computedHash": "ef172eb9da4a1779e8eb7cca7909bde5b55e67d9f4ff3f066c2c1563068c60d9"
+    },
+    "roadmap-update": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "product-management/skills/roadmap-update/SKILL.md",
+      "computedHash": "b0a026dafa23867da02e4065d75f4686ffa81e8d1b5c82c198a1b6d38faf6adf"
+    },
+    "run-campaign": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/run-campaign/SKILL.md",
+      "computedHash": "24782ef0ba944bd553f0acefaf8eb3a4a7e73fe5933b1a3aebc605b9e6ed12fd"
+    },
+    "runbook": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "operations/skills/runbook/SKILL.md",
+      "computedHash": "f23987e7c978f2b08ebcba07401ae46e616cfbb186b56c0f412b82987874268a"
+    },
+    "saas-msa-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/saas-msa-review/SKILL.md",
+      "computedHash": "cd6bfcf03224d4f9a1b8eb1ddb91aedf5bd60971cba019c63b34b069bf9d2929"
+    },
+    "sales-brief": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/sales-brief/SKILL.md",
+      "computedHash": "176d48e76a0d0f7b3deea237bf0dcf48f402dc2c3559caa77b105e5497b85d9e"
+    },
+    "scientific-problem-selection": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "bio-research/skills/scientific-problem-selection/SKILL.md",
+      "computedHash": "cf1bac49e30bc4b9026b8e86ec182d08d2b2692176ee510a8c17e97717668364"
+    },
+    "scribe": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/scribe/SKILL.md",
+      "computedHash": "058bd05ce1b1cb29b941d54222c5963b8170f888ebd8db12210a0a6f447deb5c"
+    },
+    "scvi-tools": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "bio-research/skills/scvi-tools/SKILL.md",
+      "computedHash": "0ff1226815aeaa2d92927e0f07055c5ea24ea98fea9fd0c517d7fe827241c862"
+    },
+    "search": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "enterprise-search/skills/search/SKILL.md",
+      "computedHash": "e906c00dbea657383ad408fe139979d8d31a76b1b5d4131f40817c31a65b7045"
+    },
+    "search-strategy": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "enterprise-search/skills/search-strategy/SKILL.md",
+      "computedHash": "78cc0d73b2d7e23c4b9a83d41064d6375f9d6ad057184b4d91950afd25de9c0a"
+    },
+    "semester-handoff": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/semester-handoff/SKILL.md",
+      "computedHash": "281f390ab9ace9e928e200ca95b9b1c6a644b1ad305c3d8d85d956a9ba519b58"
+    },
+    "seo-audit": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "marketing/skills/seo-audit/SKILL.md",
+      "computedHash": "8e2ca1e7267fab10969f83a4ae6dbc15ce4082f35d8bc7fcd004b7af41ee9e4d"
+    },
+    "sequence-load": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/apollo/skills/sequence-load/SKILL.md",
+      "computedHash": "0579ba1d88acb9a264e95c9039061329ae180f1ead839726d6a5b72b1aaa43cc"
+    },
+    "session": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/session/SKILL.md",
+      "computedHash": "e8e9e0667571676c0544c955e57292327f8b86b4dbcac2e3ad1b8a1f4b40b2a2"
+    },
+    "session-report": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/session-report/skills/session-report/SKILL.md",
+      "computedHash": "603c0c8109069472a7cddba7c9956141c4345d27dd8f29736009bab9d1361c3d"
+    },
+    "setup-zoom-mcp": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/setup-zoom-mcp/SKILL.md",
+      "computedHash": "7190821c6b766705465fea1fa051416b787f8d04fd9bbf0f582b17320fdd0dbc"
+    },
+    "setup-zoom-oauth": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/setup-zoom-oauth/SKILL.md",
+      "computedHash": "72beec5869e9cffc4df694fdfd0e4383e9a647a5301fa68b3317761f7510befb"
+    },
+    "setup-zoom-webhooks": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/webhooks/SKILL.md",
+      "computedHash": "fed306a6ad56200afd4d69af3b6da02069219819b8b1e1bf9e4c91236c2d6749"
+    },
+    "setup-zoom-websockets": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/websockets/SKILL.md",
+      "computedHash": "b59110614aa9e999e389e9979663b21441304914e701e48c3a0aae4632768434"
+    },
+    "shadcn": {
+      "source": "shadcn/ui",
+      "sourceType": "github",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "computedHash": "d81caa0f86aabab65b25e302d454f23a3328760386ed9078345584c0d5c8058e"
+    },
+    "signature-request": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "legal/skills/signature-request/SKILL.md",
+      "computedHash": "eeb88a3eb3363077931c275d709339b70911abbb5f4bc9188ed264647d7ef52d"
+    },
+    "single-cell-rna-qc": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "bio-research/skills/single-cell-rna-qc/SKILL.md",
+      "computedHash": "8c306f1fd060aedd86b10bac78bbc300d7b00663dc3f06e2d8e0fa340437210b"
+    },
+    "skill-creator": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "computedHash": "5ea13a6d9f0d4bb694405d79acd00cadec0d21bb138c4dd10fcf3c500cb835c2"
+    },
+    "skill-development": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/plugin-dev/skills/skill-development/SKILL.md",
+      "computedHash": "5f30c8717078c18ae0be71dcd3309a27730432e38b9d958b22ebb6ea33e5941a"
+    },
+    "skill-installer": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-builder-hub/skills/skill-installer/SKILL.md",
+      "computedHash": "44c910e261bfffb3adaf73cf1af7715b6234f2c6743077ce7726e32341e082bd"
+    },
+    "skill-manager": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-builder-hub/skills/skill-manager/SKILL.md",
+      "computedHash": "ababe9bfc0ca14eb1225052784766cf146941f39c15bbd7ab84cb61f58aefe88"
+    },
+    "skills-qa": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-builder-hub/skills/skills-qa/SKILL.md",
+      "computedHash": "5076b6bba22a4f72ac7b7a343bbffeea7377196c418300f221f79af11b021265"
+    },
+    "slack-gif-creator": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/slack-gif-creator/SKILL.md",
+      "computedHash": "fab4fcfcaed371071069d61a3ab94dff15d10d36403ff269d147ea986cd98083"
+    },
+    "slack-messaging": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/slack/skills/slack-messaging/SKILL.md",
+      "computedHash": "c61468452cd59a348d0800ed5454c4206084d11089fffd14d77a685a29c7ba93"
+    },
+    "slack-search": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/slack/skills/slack-search/SKILL.md",
+      "computedHash": "e5e3036a66093d3ff1d392b7c56fab0ba5d2f0d026d6bc5717f27d6935918772"
+    },
+    "smb-onboard": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/smb-onboard/SKILL.md",
+      "computedHash": "96cb9eedbc5dc7c059dba6b961036c322935fcf64e2109891fab62a2896a013c"
+    },
+    "smb-router": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/smb-router/SKILL.md",
+      "computedHash": "95204e8adfe88a99edf6fa6cbf04553ef3723b5b18fbf6b4a193309140fc6e85"
+    },
+    "socratic-drill": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/socratic-drill/SKILL.md",
+      "computedHash": "6e469ce1d34b95db3eaf48a215f23b02c75ee249d4d961d696a0016d41a276de"
+    },
+    "source-management": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "enterprise-search/skills/source-management/SKILL.md",
+      "computedHash": "01eb88c63c19137a664987eda7c04cdcd86f18dd9e48c1e4f1db2b4e8c5c97e0"
+    },
+    "sox-testing": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "finance/skills/sox-testing/SKILL.md",
+      "computedHash": "c50f487acffe0b4b07ee779cfafa0ed017f55b3945c3e39f3f3ae5671a9bf1ab"
+    },
+    "sprint-planning": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "product-management/skills/sprint-planning/SKILL.md",
+      "computedHash": "4d3f8d62578b28706bb8c0575d5ed232095e85c14f9bb1ce8d352ab3b930d176"
+    },
+    "sql-queries": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "data/skills/sql-queries/SKILL.md",
+      "computedHash": "d0c75aada6c7920f568cbe313a0228802d171635a5f39be328d29f49c6393097"
+    },
+    "stakeholder-summary": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/stakeholder-summary/SKILL.md",
+      "computedHash": "bce138001fa6ad763600e0b8569d2664253ee2c85ca0cc3c0c8edee4d33616fb"
+    },
+    "stakeholder-update": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "product-management/skills/stakeholder-update/SKILL.md",
+      "computedHash": "2131d6afeaaa12f9bde5b6e151477defeb8eacd1fe819a339bd86e4467b8000f"
+    },
+    "standup": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/standup/SKILL.md",
+      "computedHash": "981f1ddd606859ff5875db650ef760f8739c7829f8d8c1cd99fc4f6cb6774507"
+    },
+    "start": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "productivity/skills/start/SKILL.md",
+      "computedHash": "ad10d4e1352660c93a21681986953c21b8798ab3a00cef73d68bc1b913ee90c1"
+    },
+    "statistical-analysis": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "data/skills/statistical-analysis/SKILL.md",
+      "computedHash": "6dba9b6a31e7ffc7205120700151a3522df91c19a6dba3d13bb9b4835e768feb"
+    },
+    "status": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/status/SKILL.md",
+      "computedHash": "92bfb7a361f73cf161478c2c4841ec5b7a1fa7bdcf545d9d688d6ce128cf86ac"
+    },
+    "status-report": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "operations/skills/status-report/SKILL.md",
+      "computedHash": "b7de4a8b2bb02a8adee4f8c7a41ae7e20edb8529dae3997bd5ff86b8a9ecf0e7"
+    },
+    "study-plan": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "law-student/skills/study-plan/SKILL.md",
+      "computedHash": "d93d0aa8d172affb01655c51cf3f49743657037449adac728a0fb61850857e13"
+    },
+    "subpoena-triage": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "litigation-legal/skills/subpoena-triage/SKILL.md",
+      "computedHash": "5b0737f43c2d611b15866549ade8d33ae4e3579fa1721b6492a743a2f1d50530"
+    },
+    "supervisor-review-queue": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-clinic/skills/supervisor-review-queue/SKILL.md",
+      "computedHash": "296cb75bee8d3f3430439e589fcd5b1778f173c10fd214adc523908d53361f9e"
+    },
+    "synthesize-research": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "product-management/skills/synthesize-research/SKILL.md",
+      "computedHash": "7921117657f8fc73856c5e518c464463cb94b86581d33b528a3f6be262fa42dc"
+    },
+    "system-design": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/system-design/SKILL.md",
+      "computedHash": "5915b5f79ae74f20473c4922075b091f290374d26b26c927af9c767102424ac4"
+    },
+    "tabular-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "corporate-legal/skills/tabular-review/SKILL.md",
+      "computedHash": "2012a66f8f2d0e527a894a27e98fc8ed86b51c6217353dbaac5385430a11fa2e"
+    },
+    "takedown": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ip-legal/skills/takedown/SKILL.md",
+      "computedHash": "57b4eba4ecbd2cfb4c2d035faec1b4ea6cf4c4b06640396fc815d6392f16028c"
+    },
+    "task-management": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "productivity/skills/task-management/SKILL.md",
+      "computedHash": "a1f9389c1f06bb9c630001875e0801eb209b08818ba217f0114bc62d149eb056"
+    },
+    "tax-prep": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/tax-prep/SKILL.md",
+      "computedHash": "1e9be4fbbce9478fd9e67552e626e516d9608ee5291d40b15f84b3060f65a947"
+    },
+    "tax-season-organizer": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/tax-season-organizer/SKILL.md",
+      "computedHash": "7641bbc168341010b13a818a19296b56ed90755e6140aef8f6d6c576cdf1ceeb"
+    },
+    "tech-debt": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/tech-debt/SKILL.md",
+      "computedHash": "3f0795a17cd18ea117f41bcfb8fef66fa17b1a00a2c1a0a7f134e090f0dcdb92"
+    },
+    "termination-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/termination-review/SKILL.md",
+      "computedHash": "04c8297c926b51ea0f9f17b61e3e7b6a16a9c36804c90b70d3a132538db3d424"
+    },
+    "testing-strategy": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/testing-strategy/SKILL.md",
+      "computedHash": "2fe64e97a596e862cd946bb8cddbbf4e9f1e1f21ca817f586111a25af474d0f8"
+    },
+    "theme-factory": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/theme-factory/SKILL.md",
+      "computedHash": "598ddfa9784ae2a8c55be5dbb047b98564d875dea6f4669168a87ae1ea1a4ed3"
+    },
+    "threat-model": {
+      "source": "anthropics/defending-code-reference-harness",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/threat-model/SKILL.md",
+      "computedHash": "83bdd17321b94669e0748292b61be7ec28f9a81fe8bd0aa763ac5837f78a4a72"
+    },
+    "ticket-deflector": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "small-business/skills/ticket-deflector/SKILL.md",
+      "computedHash": "0f58809eabad39483fe276671c38c581433ba095ea5f5424daa6bf8db54972b9"
+    },
+    "ticket-triage": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "customer-support/skills/ticket-triage/SKILL.md",
+      "computedHash": "c46d2f9658c6e553837ec6bc3c35dc106c3a898a1c51a70deef66bb1ba2cc4f7"
+    },
+    "triage": {
+      "source": "anthropics/defending-code-reference-harness",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/triage/SKILL.md",
+      "computedHash": "2021e34160543d23793c4002fd5d85bd23e21c0e3a18f5c5f573ab54a05a28cb"
+    },
+    "triage-nda": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "legal/skills/triage-nda/SKILL.md",
+      "computedHash": "35d04506fd26639d9507e3790f52366a4dd62eed23bf48d98cd3c717e62f192c"
+    },
+    "ui-toolkit/web": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/ui-toolkit/SKILL.md",
+      "computedHash": "3afcd973bfcf0be4728dc72251b1b97fa92c0040de6f4a46e9a6790001f08268"
+    },
+    "uninstall": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "legal-builder-hub/skills/uninstall/SKILL.md",
+      "computedHash": "e3557da0f3117ad852c64fad40dce7cbbe74f3d3daa649d76a634d36185a06f6"
+    },
+    "update": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "productivity/skills/update/SKILL.md",
+      "computedHash": "91211db3debda1e7e10e9ff9a496f8ed2a3a5f34d27035f0d26455dd9f0d4cfb"
+    },
+    "use-case-triage": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "privacy-legal/skills/use-case-triage/SKILL.md",
+      "computedHash": "fa2a40b3cc80783b4efd2d5f7f1f9bb99c799826530cdc98b2cbc178ea22ccb9"
+    },
+    "user-research": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "design/skills/user-research/SKILL.md",
+      "computedHash": "e05ff6268438b1a771ca728584fd7efa98f9a35d4fe7a9b66e7b3e2d3f761d9e"
+    },
+    "ux-copy": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "design/skills/ux-copy/SKILL.md",
+      "computedHash": "f7addd20b733b196d870154c3e86ee3ada83e7a16b1ad910c861607f8b472735"
+    },
+    "validate-data": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "data/skills/validate-data/SKILL.md",
+      "computedHash": "352a628a430896ad0b2cbe5f4f28409b0a9db406f947dc545d8610d5ed9ed217"
+    },
+    "variance-analysis": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "finance/skills/variance-analysis/SKILL.md",
+      "computedHash": "f6036af48ef7db4f9d4de489afcd281bf51cdff5829ebe3fec068f39ddf76c77"
+    },
+    "vendor-agreement-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "commercial-legal/skills/vendor-agreement-review/SKILL.md",
+      "computedHash": "622076c48870a86ca311d22efa30fac041f4b065dfd1a1e2f52efce35484e9ab"
+    },
+    "vendor-ai-review": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "ai-governance-legal/skills/vendor-ai-review/SKILL.md",
+      "computedHash": "1c3a92ea754ad696d24246d26de8e7a5accdeb76d2438d6c8f45d5f2df6acbc6"
+    },
+    "vendor-check": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "legal/skills/vendor-check/SKILL.md",
+      "computedHash": "fdae09afea27da1a3b29a77ee811ea5e8dbdc3d0e8593b0ab883e635927860d7"
+    },
+    "vendor-review": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "operations/skills/vendor-review/SKILL.md",
+      "computedHash": "7f7cfad01dabd3c6ca771ca5b9813ab8ec4ef571308730e74d08edab68df96bf"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "computedHash": "ca7b0c0c6e5f2750043f7f0cd72d16ac4e2abc48f9b5500d047a4b77a2506212"
+    },
+    "verify": {
+      "source": "anthropics/defending-code-reference-harness",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/verify/SKILL.md",
+      "computedHash": "e63d4ed22b122f42fc49eeb3c221ee409eca4d065d5c34ceb7a3a191bb90bb02"
+    },
+    "view-pdf": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "pdf-viewer/skills/view-pdf/SKILL.md",
+      "computedHash": "700f1922c0cdc830658cdd80763fb86a28b26e8d9d69cccd20bf1a48980fb20e"
+    },
+    "vuln-scan": {
+      "source": "anthropics/defending-code-reference-harness",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/vuln-scan/SKILL.md",
+      "computedHash": "ccb9707479e176a3811a0c844d14cbbbb4cae9c2578ff1f8014edf412ba02c27"
+    },
+    "wage-hour-qa": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/wage-hour-qa/SKILL.md",
+      "computedHash": "17c8eb94364c6a8578108d331aefd12aa67119b5b6926d2d33dc299b939919c7"
+    },
+    "web-artifacts-builder": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-artifacts-builder/SKILL.md",
+      "computedHash": "d52d422ead3fa26859a6af129609841a8536b230a2d649f86e61771d063e05e2"
+    },
+    "webapp-testing": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "computedHash": "ad5b1fc52807e9afa4635e59218a026b164dc58b6c3f41b0f7c644dcd6ccf572"
+    },
+    "weekly-prep-brief": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/common-room/skills/weekly-prep-brief/SKILL.md",
+      "computedHash": "d60fe1eeaa88a22898acd94a21f4028d85b6ce0a43f26e19abaf3bab78899a97"
+    },
+    "worker-classification": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "employment-legal/skills/worker-classification/SKILL.md",
+      "computedHash": "a1fc3a986ec3270c742560514d9eae9c67da667e39be4201ac76b0b899a89f03"
+    },
+    "write-query": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "data/skills/write-query/SKILL.md",
+      "computedHash": "ff1501243d9fee91a6c420de5767657de763e7ed195c99c5f129b670fe2900ab"
+    },
+    "write-spec": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "product-management/skills/write-spec/SKILL.md",
+      "computedHash": "be9823943cc5f15fba80d32308dd74406371986c1327842c5ce4fe276705fb6a"
+    },
+    "writing-hookify-rules": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/hookify/skills/writing-rules/SKILL.md",
+      "computedHash": "f9705872d7d4b8bd1a6e941f818cdd547a87bac334ee066ad46ec7fa14e3c73b"
+    },
+    "written-consent": {
+      "source": "anthropics/claude-for-legal",
+      "sourceType": "github",
+      "skillPath": "corporate-legal/skills/written-consent/SKILL.md",
+      "computedHash": "e0057149eaaaffe0cc62426ed1ba2c7c4696046c4720cffd87e9cd234d9d210a"
+    },
+    "xlsx": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/xlsx/SKILL.md",
+      "computedHash": "efd0c8011cf0677d8075cf93867ecec804f9a8754a777e1d2fdb46197e9c247f"
+    },
+    "zoom-apps-sdk": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/zoom-apps-sdk/SKILL.md",
+      "computedHash": "fc6baed5bb4b7ba2f25ba641238cdf9c434839af5834d05a5c139a5180b9048c"
+    },
+    "zoom-cobrowse-sdk": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/cobrowse-sdk/SKILL.md",
+      "computedHash": "0154e979047a4600b5a6cbb290da8fad553392706cc6fc3f5254a4c300fff483"
+    },
+    "zoom-general": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/general/SKILL.md",
+      "computedHash": "546bc1a86ecf47a606bc4929b7154d9d90302064e7bd48855447333b80245a7e"
+    },
+    "zoom-mcp": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/zoom-mcp/SKILL.md",
+      "computedHash": "7a8b12bfd80dec0832eb247c5647d2bfa226fa0991ac35772918bd98af2bb0e1"
+    },
+    "zoom-oauth": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/oauth/SKILL.md",
+      "computedHash": "f1584b01c306d240e58a0daef91357f84c349483aba26fb649934100a5c71f95"
+    },
+    "zoom-rtms": {
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github",
+      "skillPath": "partner-built/zoom-plugin/skills/rtms/SKILL.md",
+      "computedHash": "8e5f53234a5c86cd79e61bb36df1f57505b33ea49d714f9b4c9ede9e6a31ce5a"
+    }
+  }
+}

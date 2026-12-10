@@ -1,0 +1,71 @@
+# Localhost-only Postgres 17 + Redis for `npm run dev`.
+# Not used by Uncloud / production — that stack is docker-compose.yml.
+#
+#   docker compose -f docker-compose.dev.yml up -d
+#   docker compose -f docker-compose.dev.yml down
+#
+# Named volumes (not bind mounts) so this works on Docker VMM, which
+# does not auto-share host directories.
+#
+# Point a local .env at:
+#   DATABASE_URL=postgresql://postgres:postgres@localhost:5432/skypanelv2
+#   REDIS_URL=redis://:<password>@127.0.0.1:6379
+#   REDIS_PASSWORD=<same password>
+#
+# Redis --requirepass uses REDIS_PASSWORD from this project's .env
+# (same variable the app already has). If that var is unset, the
+# fallback is skypanel-dev. Credentials must live in REDIS_URL —
+# ioredis only reads REDIS_PASSWORD as a rate-limit fallback.
+
+name: skypanel-local
+
+services:
+  db:
+    image: postgres:17
+    container_name: skypanel-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: skypanelv2
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - skypanel_dev_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d skypanelv2"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  redis:
+    image: redis:latest
+    container_name: skypanel-redis
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-skypanel-dev}
+    command:
+      [
+        "sh",
+        "-c",
+        'redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"',
+      ]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - skypanel_dev_redis:/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'redis-cli -a "$$REDIS_PASSWORD" ping | grep -q PONG',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  skypanel_dev_pgdata:
+  skypanel_dev_redis:

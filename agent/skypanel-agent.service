@@ -1,0 +1,17 @@
+[Unit]
+Description=gvpscloud-agent
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/skypanel-agent.env
+ExecStart=/usr/bin/node /opt/skypanel-agent/agent.mjs
+Restart=always
+RestartSec=5
+KillMode=process
+TimeoutStopSec=20
+User=root
+
+[Install]
+WantedBy=multi-user.target

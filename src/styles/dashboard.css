@@ -1,0 +1,13 @@
+/* App shell layout helpers — cyber/terminal cosmetics removed */
+
+.dashboard-app-shell {
+  /* height constrained in index.css */
+  --sidebar-background: var(--background);
+  --color-sidebar: var(--background);
+}
+
+.terminal-main-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}

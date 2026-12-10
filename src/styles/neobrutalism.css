@@ -1,0 +1,632 @@
+/* ============================================================
+   Neobrutalism UI skin — opt-in via Admin → Theme → Interface Style
+   ============================================================
+   Applies the neobrutalism design language (2px solid borders, hard
+   offset shadows, square corners, press-down interactions, no glass)
+   over the EXISTING shadcn radix-nova / ReUI components — no parallel
+   component set.
+
+   How it wins the cascade:
+   - This file is imported UNLAYERED from src/index.css (deliberately
+     outside any @layer). Tailwind v4 puts utilities in @layer
+     utilities, and unlayered CSS always beats layered CSS regardless
+     of specificity — so these rules override rounded-md / border
+     utilities without !important wars.
+   - Every rule is gated under html[data-ui-style="neobrutalism"].
+     ThemeContext / theme-init.js set that attribute on <html>; when
+     it is absent ("default") this file contributes zero styles.
+
+   Theming:
+   - Border/shadow ink is var(--foreground) (near-black in light,
+     near-white in dark) so the skin works with every color preset and
+     both modes with zero separate dark-mode rules.
+   - Accent fills use var(--primary) / var(--ring).
+   - Intentionally NO fonts, NO scanlines/matrix FX, NO color swaps
+     (AGENTS.md bans reintroducing the terminal-FX aesthetic).
+
+   Radius note:
+   - --radius and --radius-sm…4xl are overridden below so runtime
+     consumers (Sonner, Frame, calendar, icon-tile) go square.
+   - --frame-panel-radius is re-asserted on the slot so the Frame
+     calc(radius − padding − 1px) cannot go negative.
+   - The rounded-* utilities still get an explicit class fallback.
+     .rounded-full is deliberately untouched (avatars, status dots,
+     scrollbar grips stay circular).
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   a. Token override
+   Specificity (0,1,1) beats ThemeContext's injected `:root` (0,1,0).
+   ------------------------------------------------------------ */
+html[data-ui-style="neobrutalism"] {
+  --radius: 0rem;
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+  --radius-2xl: 0rem;
+  --radius-3xl: 0rem;
+  --radius-4xl: 0rem;
+  --frame-radius: 0rem;
+  --frame-panel-radius: 0rem;
+  --cell-radius: 0rem;
+  --home-radius: 0rem;
+  --home-radius-lg: 0rem;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+/* ------------------------------------------------------------
+   a2. Flatten glass / aurora / glow
+   Soft blur, orbs, and primary glows fight the hard-edge recipe.
+   Slot rules later in this file re-apply hard offset shadows.
+   ------------------------------------------------------------ */
+html[data-ui-style="neobrutalism"] *,
+html[data-ui-style="neobrutalism"] *::before,
+html[data-ui-style="neobrutalism"] *::after {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-ui-style="neobrutalism"] .home-aurora,
+html[data-ui-style="neobrutalism"] .home-orb,
+html[data-ui-style="neobrutalism"] .home-orb--1,
+html[data-ui-style="neobrutalism"] .home-orb--2,
+html[data-ui-style="neobrutalism"] .home-orb--3,
+html[data-ui-style="neobrutalism"] .home-hero-bloom,
+html[data-ui-style="neobrutalism"] .auth-page::before,
+html[data-ui-style="neobrutalism"] .auth-page::after,
+html[data-ui-style="neobrutalism"] .auth-page__orb-left,
+html[data-ui-style="neobrutalism"] .auth-page__orb-right,
+html[data-ui-style="neobrutalism"] .auth-page__orb-bottom {
+  display: none;
+}
+
+html[data-ui-style="neobrutalism"] .blur-2xl,
+html[data-ui-style="neobrutalism"] .blur-3xl {
+  opacity: 0;
+  filter: none;
+}
+
+html[data-ui-style="neobrutalism"] .storefront,
+html[data-ui-style="neobrutalism"] .home-globe-section {
+  --home-radius: 0rem;
+  --home-radius-lg: 0rem;
+}
+
+html[data-ui-style="neobrutalism"] .home-glass-panel,
+html[data-ui-style="neobrutalism"] .storefront-table,
+html[data-ui-style="neobrutalism"] .home-stage-frame,
+html[data-ui-style="neobrutalism"] .home-rack-tile,
+html[data-ui-style="neobrutalism"] .home-feature-card,
+html[data-ui-style="neobrutalism"] .home-rack-tile:hover,
+html[data-ui-style="neobrutalism"] .home-feature-card:hover {
+  background: var(--card);
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 0 var(--foreground);
+}
+
+/* home.css .storefront [data-slot] radii are unlayered — beat them here. */
+html[data-ui-style="neobrutalism"] .storefront [data-slot="card"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="alert"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="badge"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="button"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="input"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="select-trigger"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="textarea"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="navigation-menu-trigger"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="select-content"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="dropdown-menu-content"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="navigation-menu-viewport"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="navigation-menu-content"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="frame"],
+html[data-ui-style="neobrutalism"] .storefront [data-slot="tabs-list"] {
+  border-radius: 0;
+}
+
+html[data-ui-style="neobrutalism"] .auth-card {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 0 var(--foreground);
+}
+html[data-ui-style="neobrutalism"] .auth-card::before,
+html[data-ui-style="neobrutalism"] .auth-card::after {
+  display: none;
+}
+
+/* Sticky / translucent bars become solid so they don't read as glass. */
+html[data-ui-style="neobrutalism"] :is(
+  .bg-background\/80,
+  .bg-background\/90,
+  .bg-background\/95,
+  .supports-\[backdrop-filter\]\:bg-background\/80
+) {
+  background-color: var(--background);
+}
+html[data-ui-style="neobrutalism"] :is(
+  .bg-card\/80,
+  .bg-card\/90,
+  .bg-card\/95,
+  .supports-\[backdrop-filter\]\:bg-card\/90
+) {
+  background-color: var(--card);
+}
+
+/* Soft glow utilities (support chat FAB, terminal glow, marketing hover). */
+html[data-ui-style="neobrutalism"] [class*="shadow-[0_0_"] {
+  --tw-shadow: 0 0 #0000;
+  box-shadow: none;
+}
+html[data-ui-style="neobrutalism"] :is(
+  .shadow-primary\/5,
+  .shadow-primary\/30,
+  .shadow-primary\/40,
+  .shadow-primary\/50
+) {
+  --tw-shadow-color: transparent;
+}
+
+/* ------------------------------------------------------------
+   b. Controls — buttons & pressable triggers
+   2px ink border + hard offset shadow + press-down interaction.
+   ------------------------------------------------------------ */
+html[data-ui-style="neobrutalism"] [data-slot="button"],
+html[data-ui-style="neobrutalism"] [data-slot="select-trigger"],
+html[data-ui-style="neobrutalism"] [data-slot="tabs-trigger"],
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-menu-button"],
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-trigger"],
+html[data-ui-style="neobrutalism"] [data-slot="calendar"] table button {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 0 var(--foreground);
+  transition: translate 100ms ease, box-shadow 100ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+/* Tabs: the active trigger carries the hard border; inactive triggers
+   sit flat until hovered so the tab strip doesn't turn into a wall. */
+html[data-ui-style="neobrutalism"] [data-slot="tabs-trigger"] {
+  box-shadow: none;
+}
+html[data-ui-style="neobrutalism"] [data-slot="tabs-trigger"][data-state="active"],
+html[data-ui-style="neobrutalism"] [data-slot="tabs-trigger"][aria-selected="true"] {
+  box-shadow: 2px 2px 0 0 var(--foreground);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="button"]:hover:not(:disabled):not([data-variant="ghost"]):not([data-variant="link"]),
+html[data-ui-style="neobrutalism"] [data-slot="select-trigger"]:hover:not(:disabled),
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-menu-button"]:hover:not(:disabled),
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-trigger"]:hover:not(:disabled) {
+  translate: -1px -1px;
+  box-shadow: 4px 4px 0 0 var(--foreground);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="button"]:active:not(:disabled),
+html[data-ui-style="neobrutalism"] [data-slot="select-trigger"]:active:not(:disabled),
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-menu-button"]:active:not(:disabled),
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-trigger"]:active:not(:disabled) {
+  translate: 2px 2px;
+  box-shadow: 0 0 0 0 var(--foreground);
+}
+
+/* Ghost and link buttons stay quiet (no border, no shadow) until hover,
+   then gain only the border — full hard shadows on every ghost button
+   would turn toolbars into brick walls. */
+html[data-ui-style="neobrutalism"] [data-slot="button"][data-variant="ghost"],
+html[data-ui-style="neobrutalism"] [data-slot="button"][data-variant="link"] {
+  border-color: transparent;
+  box-shadow: none;
+}
+html[data-ui-style="neobrutalism"] [data-slot="button"][data-variant="ghost"]:hover:not(:disabled),
+html[data-ui-style="neobrutalism"] [data-slot="button"][data-variant="link"]:hover:not(:disabled) {
+  border-color: var(--foreground);
+}
+
+/* Focus: replace soft rings with a hard offset outline (a11y preserved) */
+html[data-ui-style="neobrutalism"] [data-slot="button"]:focus-visible,
+html[data-ui-style="neobrutalism"] [data-slot="select-trigger"]:focus-visible,
+html[data-ui-style="neobrutalism"] [data-slot="tabs-trigger"]:focus-visible,
+html[data-ui-style="neobrutalism"] [data-slot="accordion-trigger"]:focus-visible,
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-trigger"]:focus-visible,
+html[data-ui-style="neobrutalism"] [data-slot="item"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+/* Radix open state: popover/select triggers hold the lifted position */
+html[data-ui-style="neobrutalism"] [data-slot="select-trigger"][aria-expanded="true"],
+html[data-ui-style="neobrutalism"] [data-slot="button"][aria-expanded="true"] {
+  translate: 2px 2px;
+  box-shadow: 0 0 0 0 var(--foreground);
+}
+
+/* ------------------------------------------------------------
+   c. Inputs
+   ------------------------------------------------------------ */
+html[data-ui-style="neobrutalism"] [data-slot="input"],
+html[data-ui-style="neobrutalism"] [data-slot="textarea"],
+html[data-ui-style="neobrutalism"] [data-slot="command-input"],
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-input"],
+html[data-ui-style="neobrutalism"] [data-slot="input-otp-slot"] {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+}
+html[data-ui-style="neobrutalism"] [data-slot="input"]:focus-visible,
+html[data-ui-style="neobrutalism"] [data-slot="textarea"]:focus-visible,
+html[data-ui-style="neobrutalism"] [data-slot="command-input"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: 3px 3px 0 0 var(--ring);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="input-group"],
+html[data-ui-style="neobrutalism"] [data-slot="input-otp-group"],
+html[data-ui-style="neobrutalism"] [data-slot="number-field-group"] {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  --tw-ring-shadow: 0 0 #0000;
+}
+html[data-ui-style="neobrutalism"] [data-slot="input-group"] [data-slot="input"],
+html[data-ui-style="neobrutalism"] [data-slot="input-group"] [data-slot="textarea"],
+html[data-ui-style="neobrutalism"] [data-slot="number-field-group"] [data-slot="number-field-input"] {
+  border: none;
+  box-shadow: none;
+}
+html[data-ui-style="neobrutalism"] [data-slot="number-field-decrement"],
+html[data-ui-style="neobrutalism"] [data-slot="number-field-increment"] {
+  border-radius: 0;
+}
+
+/* Checkbox / radio: square, ink border, solid primary fill when checked */
+html[data-ui-style="neobrutalism"] [data-slot="checkbox"],
+html[data-ui-style="neobrutalism"] [data-slot="radio-group-item"] {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+}
+html[data-ui-style="neobrutalism"] [data-slot="checkbox"][data-state="checked"],
+html[data-ui-style="neobrutalism"] [data-slot="checkbox"][data-state="indeterminate"],
+html[data-ui-style="neobrutalism"] [data-slot="radio-group-item"][data-state="checked"] {
+  background-color: var(--primary);
+  border-color: var(--foreground);
+}
+
+/* Switch: squared track and thumb (base is rounded-full) */
+html[data-ui-style="neobrutalism"] [data-slot="switch"],
+html[data-ui-style="neobrutalism"] [data-slot="switch-thumb"] {
+  border-radius: 0;
+}
+html[data-ui-style="neobrutalism"] [data-slot="switch"] {
+  border: 2px solid var(--foreground);
+}
+html[data-ui-style="neobrutalism"] [data-slot="switch-thumb"] {
+  border: 1px solid var(--foreground);
+}
+
+/* ------------------------------------------------------------
+   d. Radius-zero fallback
+   Catches 7ovr/ReUI blocks and page-level chrome that have no
+   data-slot. Layer order wins over the layered utilities.
+   .rounded-full untouched on purpose — circles stay circles.
+   ------------------------------------------------------------ */
+html[data-ui-style="neobrutalism"] :is(
+  .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-4xl,
+  .rounded-s-sm, .rounded-s-md, .rounded-s-lg,
+  .rounded-e-sm, .rounded-e-md, .rounded-e-lg,
+  .rounded-t-sm, .rounded-t-md, .rounded-t-lg, .rounded-t-xl,
+  .rounded-b-sm, .rounded-b-md, .rounded-b-lg, .rounded-b-xl,
+  .rounded-l-sm, .rounded-l-md, .rounded-l-lg, .rounded-l-xl,
+  .rounded-r-sm, .rounded-r-md, .rounded-r-lg, .rounded-r-xl,
+  .rounded-tl-sm, .rounded-tr-sm, .rounded-bl-sm, .rounded-br-sm
+) {
+  border-radius: 0;
+}
+
+html[data-ui-style="neobrutalism"] [class*="rounded-["]:not([class*="rounded-full"]) {
+  border-radius: 0;
+}
+
+/* ------------------------------------------------------------
+   e. Surfaces — cards, overlays, menus
+   Slightly larger shadow (5px) than controls (3px) for hierarchy.
+   ------------------------------------------------------------ */
+html[data-ui-style="neobrutalism"] [data-slot="card"],
+html[data-ui-style="neobrutalism"] [data-slot="dialog-content"],
+html[data-ui-style="neobrutalism"] [data-slot="alert-dialog-content"],
+html[data-ui-style="neobrutalism"] [data-slot="sheet-content"],
+html[data-ui-style="neobrutalism"] [data-slot="popover-content"],
+html[data-ui-style="neobrutalism"] [data-slot="dropdown-menu-content"],
+html[data-ui-style="neobrutalism"] [data-slot="dropdown-menu-sub-content"],
+html[data-ui-style="neobrutalism"] [data-slot="select-content"],
+html[data-ui-style="neobrutalism"] [data-slot="command"],
+html[data-ui-style="neobrutalism"] [data-slot="tooltip-content"],
+html[data-ui-style="neobrutalism"] [data-slot="alert"],
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-viewport"],
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-content"],
+html[data-ui-style="neobrutalism"] [data-slot="chart-tooltip"] {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="card"],
+html[data-ui-style="neobrutalism"] [data-slot="dialog-content"],
+html[data-ui-style="neobrutalism"] [data-slot="alert-dialog-content"],
+html[data-ui-style="neobrutalism"] [data-slot="alert"] {
+  box-shadow: 5px 5px 0 0 var(--foreground);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="popover-content"],
+html[data-ui-style="neobrutalism"] [data-slot="dropdown-menu-content"],
+html[data-ui-style="neobrutalism"] [data-slot="dropdown-menu-sub-content"],
+html[data-ui-style="neobrutalism"] [data-slot="select-content"],
+html[data-ui-style="neobrutalism"] [data-slot="command"],
+html[data-ui-style="neobrutalism"] [data-slot="tooltip-content"],
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-viewport"],
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-content"],
+html[data-ui-style="neobrutalism"] [data-slot="chart-tooltip"] {
+  box-shadow: 4px 4px 0 0 var(--foreground);
+}
+
+/* Menu items: bordered hover state instead of the soft bg tint */
+html[data-ui-style="neobrutalism"] [data-slot="dropdown-menu-item"],
+html[data-ui-style="neobrutalism"] [data-slot="dropdown-menu-sub-trigger"],
+html[data-ui-style="neobrutalism"] [data-slot="select-item"],
+html[data-ui-style="neobrutalism"] [data-slot="command-item"],
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-link"] {
+  border: 2px solid transparent;
+  border-radius: 0;
+}
+html[data-ui-style="neobrutalism"] [data-slot="dropdown-menu-item"]:hover,
+html[data-ui-style="neobrutalism"] [data-slot="dropdown-menu-item"][data-highlighted],
+html[data-ui-style="neobrutalism"] [data-slot="dropdown-menu-sub-trigger"]:hover,
+html[data-ui-style="neobrutalism"] [data-slot="dropdown-menu-sub-trigger"][data-highlighted],
+html[data-ui-style="neobrutalism"] [data-slot="select-item"]:hover,
+html[data-ui-style="neobrutalism"] [data-slot="select-item"][data-highlighted],
+html[data-ui-style="neobrutalism"] [data-slot="command-item"][data-selected="true"],
+html[data-ui-style="neobrutalism"] [data-slot="command-item"][aria-selected="true"],
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-link"]:hover,
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-link"][data-active] {
+  border-color: var(--foreground);
+}
+
+/* Sheet slides from the edge — no offset shadow (it would clip offscreen) */
+html[data-ui-style="neobrutalism"] [data-slot="sheet-content"] {
+  box-shadow: none;
+}
+
+/* Overlays: flat dim, no frosted glass */
+html[data-ui-style="neobrutalism"] [data-slot="dialog-overlay"],
+html[data-ui-style="neobrutalism"] [data-slot="alert-dialog-overlay"],
+html[data-ui-style="neobrutalism"] [data-slot="sheet-overlay"] {
+  background-color: rgb(0 0 0 / 0.45);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Tabs list: ink track. Line variant stays flush. */
+html[data-ui-style="neobrutalism"] [data-slot="tabs-list"] {
+  border-radius: 0;
+}
+html[data-ui-style="neobrutalism"] [data-slot="tabs-list"]:not([data-variant="line"]) {
+  border: 2px solid var(--foreground);
+  box-shadow: 3px 3px 0 0 var(--foreground);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="accordion-item"] {
+  border-color: var(--foreground);
+}
+html[data-ui-style="neobrutalism"] [data-slot="accordion-trigger"] {
+  border-radius: 0;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="item"] {
+  border-radius: 0;
+  --tw-ring-shadow: 0 0 #0000;
+}
+html[data-ui-style="neobrutalism"] [data-slot="item"][data-variant="outline"] {
+  border: 2px solid var(--foreground);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-trigger"] {
+  border: 2px solid transparent;
+  border-radius: 0;
+  --tw-ring-shadow: 0 0 #0000;
+}
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-trigger"]:hover,
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-trigger"][data-state="open"],
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-trigger"][data-open],
+html[data-ui-style="neobrutalism"] [data-slot="navigation-menu-trigger"][data-popup-open] {
+  border-color: var(--foreground);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="breadcrumb-link"] {
+  border-radius: 0;
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="bubble-content"] {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+}
+
+/* ------------------------------------------------------------
+   e2. ReUI frames, icon tiles, data-grid, terminal
+   Re-assert radius tokens on the element so Frame's calc() cannot
+   go negative after --radius-xl is zeroed.
+   ------------------------------------------------------------ */
+html[data-ui-style="neobrutalism"] [data-slot="frame"] {
+  --frame-radius: 0rem;
+  --frame-panel-radius: 0rem;
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 0 var(--foreground);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="frame-panel"] {
+  --frame-panel-radius: 0rem;
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-ui-style="neobrutalism"] [data-slot="frame-panel"]::before {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="calendar"] {
+  --cell-radius: 0rem;
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="icon-tile"]:not([data-radius="full"]) {
+  --icon-tile-radius: 0rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-ui-style="neobrutalism"] [data-slot="icon-tile"]:not([data-radius="full"])::after {
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-ui-style="neobrutalism"] [data-slot="icon-tile"][data-variant="outline"]:not([data-radius="full"]),
+html[data-ui-style="neobrutalism"] [data-slot="icon-tile"][data-variant="frame"]:not([data-radius="full"]),
+html[data-ui-style="neobrutalism"] [data-slot="icon-tile"][data-variant="elevated"]:not([data-radius="full"]) {
+  border: 2px solid var(--foreground);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="data-grid"] {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+}
+html[data-ui-style="neobrutalism"] [data-slot="data-grid"] .sticky,
+html[data-ui-style="neobrutalism"] [data-slot="data-grid-table"] thead {
+  background-color: var(--background);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-ui-style="neobrutalism"] [data-slot="data-grid"] [data-pinned] {
+  box-shadow: none;
+}
+html[data-ui-style="neobrutalism"] [data-slot="data-grid"] [data-pinned="left"][data-last-col="left"] {
+  box-shadow: inset -2px 0 0 0 var(--foreground);
+}
+html[data-ui-style="neobrutalism"] [data-slot="data-grid"] [data-pinned="right"][data-last-col="right"] {
+  box-shadow: inset 2px 0 0 0 var(--foreground);
+}
+html[data-ui-style="neobrutalism"] [data-slot="data-grid-table"] th,
+html[data-ui-style="neobrutalism"] [data-slot="data-grid-table"] td {
+  border-color: var(--foreground);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="terminal-panel"] {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  box-shadow: none;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+/* ------------------------------------------------------------
+   f. Misc chrome
+   ------------------------------------------------------------ */
+html[data-ui-style="neobrutalism"] [data-slot="badge"] {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="kbd"] {
+  border: 2px solid var(--foreground);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 0 var(--foreground);
+}
+
+html[data-ui-style="neobrutalism"] [data-slot="progress"],
+html[data-ui-style="neobrutalism"] [data-slot="skeleton"],
+html[data-ui-style="neobrutalism"] [data-slot="separator"] {
+  border-radius: 0;
+}
+html[data-ui-style="neobrutalism"] [data-slot="progress"] {
+  border: 2px solid var(--foreground);
+}
+html[data-ui-style="neobrutalism"] [data-slot="separator"] {
+  background-color: var(--foreground);
+  opacity: 1;
+}
+html[data-ui-style="neobrutalism"] [data-slot="skeleton"] {
+  border: 2px solid color-mix(in srgb, var(--foreground) 35%, transparent);
+}
+
+/* Tables: heavier ink on row/head rules */
+html[data-ui-style="neobrutalism"] [data-slot="table-row"],
+html[data-ui-style="neobrutalism"] [data-slot="table-footer"],
+html[data-ui-style="neobrutalism"] [data-slot="table-head"],
+html[data-ui-style="neobrutalism"] [data-slot="table-cell"] {
+  border-color: var(--foreground);
+}
+html[data-ui-style="neobrutalism"] [data-slot="table-row"],
+html[data-ui-style="neobrutalism"] [data-slot="table-footer"] {
+  border-bottom-width: 2px;
+}
+html[data-ui-style="neobrutalism"] [data-slot="table-footer"] {
+  border-top-width: 2px;
+}
+
+/* Sidebar: hard right edge (left for right-side variants) */
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-container"][data-side="left"] {
+  border-right: 2px solid var(--foreground);
+}
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-container"][data-side="right"] {
+  border-left: 2px solid var(--foreground);
+}
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-inner"] {
+  border-radius: 0;
+  box-shadow: none;
+  --tw-ring-shadow: 0 0 #0000;
+}
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-menu-button"] {
+  border-radius: 0;
+}
+html[data-ui-style="neobrutalism"] [data-slot="sidebar-group-label"] {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Empty states: dashed ink frame reads as "drop zone / nothing here" */
+html[data-ui-style="neobrutalism"] [data-slot="empty"],
+html[data-ui-style="neobrutalism"] [data-slot="empty-content"] {
+  border: 2px dashed var(--foreground);
+  border-radius: 0;
+}
+
+/* ------------------------------------------------------------
+   f2. Sonner toasts
+   index.css toast rules use !important; match that so neo wins.
+   Status left-accents stay (success/error/warning/info/primary).
+   ------------------------------------------------------------ */
+html[data-ui-style="neobrutalism"] [data-sonner-toaster] [data-sonner-toast],
+html[data-ui-style="neobrutalism"] [data-sonner-toast] {
+  border: 2px solid var(--foreground) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 0 var(--foreground) !important;
+}
+html[data-ui-style="neobrutalism"] [data-sonner-toast] [data-close-button] {
+  border: 2px solid var(--foreground) !important;
+  border-radius: 0 !important;
+}
+
+@media (max-width: 767px) {
+  html[data-ui-style="neobrutalism"] [data-sonner-toast] {
+    border-radius: 0 !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   g. Accessibility — kill the translate interactions for users
+   who prefer reduced motion (shadow shrink still communicates press).
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui-style="neobrutalism"] [data-slot="button"],
+  html[data-ui-style="neobrutalism"] [data-slot="select-trigger"],
+  html[data-ui-style="neobrutalism"] [data-slot="sidebar-menu-button"],
+  html[data-ui-style="neobrutalism"] [data-slot="sidebar-trigger"] {
+    translate: none !important;
+    transition: none;
+  }
+}

@@ -1,0 +1,233 @@
+================================================================================
+PLACEHOLDERS — replace before publishing
+================================================================================
+  SkyPanelV2            -> your operating brand name (from COMPANY_NAME / VITE_COMPANY_NAME)
+  [LEGAL ENTITY NAME]   -> optional legal/corporate entity name
+  [BRAND DOMAIN]        -> your primary domain (e.g. example.com)
+================================================================================
+
+PRIVACY POLICY
+Last updated: June 24, 2026
+
+
+1. INTRODUCTION
+--------------------------------------------------------------------------------
+This Privacy Policy explains how [LEGAL ENTITY NAME] (the "Company", "we", "us",
+or "our"), operating the SkyPanelV2 platform and related services (the
+"Service"), collects, uses, discloses, and protects your personal information.
+
+We are committed to protecting your privacy and handling your personal
+information in accordance with the Personal Information Protection and Electronic
+Documents Act (Canada) ("PIPEDA") and other applicable Canadian privacy laws.
+
+This Policy applies to visitors and customers of https://[BRAND DOMAIN] and the
+Service. It does not apply to third-party services we integrate with (such as
+PayRam or the Enhance control panel), which have their own privacy policies. Our
+Terms of Service are available at https://[BRAND DOMAIN]/terms.
+
+Capitalized terms not defined here have the meaning given in our Terms of
+Service.
+
+
+2. INFORMATION WE COLLECT
+--------------------------------------------------------------------------------
+2.1 Information you provide. When you create an account, purchase services, or
+    contact us, we collect:
+      - Account information: name, email address, phone number, timezone, and
+        password (stored as a salted hash).
+      - Organization and team information: organization name, member lists,
+        roles, and invitations.
+      - Billing information: we do not collect or store full payment card
+        numbers. PayRam and its card providers process your payments; we retain
+        transaction records, invoices, and wallet/billing history linked to your
+        account.
+      - Support and communications: the content of support tickets, messages,
+        and attachments you send us.
+      - Optional profile details you choose to add.
+
+2.2 Information collected automatically. When you use the Service we collect:
+      - Technical and usage data: IP address, browser and device type, operating
+        system, referring pages, features used, and activity/audit logs.
+      - Authentication and security data: login times, session tokens, API key
+        usage, and security event logs.
+
+2.3 Fraud-screening data. To protect against abuse, we screen registrations,
+    sessions, and payments using FraudLabsPro. This may involve transmitting
+    your IP address, email address, and transaction details to FraudLabsPro for
+    IP-reputation, proxy/VPN/Tor, and disposable-email checks. See Section 4.
+
+2.4 Hosting and infrastructure data. When you use our Hosting Services (Enhance),
+    customer content you create — websites, files, databases (MySQL and
+    PostgreSQL), mailboxes, and application data — is processed by the Enhance
+    control panel on your behalf. We process account and subscription metadata;
+    you own your customer content.
+
+2.5 Information from other sources. We may receive information from our payment
+    processor (PayRam) confirming a transaction, or from fraud-screening
+    providers, and link it to your account.
+
+
+3. HOW WE USE YOUR INFORMATION
+--------------------------------------------------------------------------------
+We use your personal information to:
+  - Provide, operate, and maintain the Service and your subscriptions;
+  - Process payments and manage billing, invoices, and wallets;
+  - Provision and manage VPS instances, hosting subscriptions, and related
+    resources;
+  - Screen for, prevent, and respond to fraud, abuse, and security threats;
+  - Provide support and respond to your requests;
+  - Send service, account, security, and (where you have opted in) marketing or
+    product communications;
+  - Comply with legal obligations and enforce our Terms.
+
+We do not sell your personal information to third parties.
+
+
+4. FRAUD SCREENING AND SECURITY
+--------------------------------------------------------------------------------
+We use FraudLabsPro and related tooling to screen signups, sessions, and
+payments. This processing is based on our legitimate interests in protecting the
+Service, our customers, and ourselves from fraud and abuse.
+
+If an IP address is flagged (for example as a VPN, proxy, Tor exit node,
+disposable email, or high fraud score), it may be added to an internal blocklist
+and rejected on future requests, and the user may be shown a block page. Fraud
+screening results and related logs are retained as described in Section 8.
+
+
+5. HOW WE SHARE INFORMATION
+--------------------------------------------------------------------------------
+We share personal information only as described in this Policy, or as required
+by law. We use service providers (processors) who handle information on our
+behalf under appropriate contractual obligations:
+
+  - PayRam — payment processing, card and crypto (wallet funding). Card
+    payments run through regulated third-party fiat providers integrated with
+    PayRam (such as the PayRam Wallet, Changelly, and Wert rails).
+  - FraudLabsPro — fraud, IP-reputation, and abuse screening.
+  - Enhance (control panel) — delivery of the Hosting Services; your hosting
+    customer content and related account data is processed by Enhance.
+  - Infrastructure providers (e.g. Linode) — VPS and compute/storage hosting.
+  - Email delivery providers (e.g. Resend) and/or SMTP — transactional and
+    service emails.
+  - Redis — ephemeral rate-limiting and session-related state.
+  - Database hosting — our application database provider.
+
+We may also disclose information: (a) with your consent; (b) to protect our
+rights, property, or safety, or that of others; (c) to investigate fraud or
+violations; or (d) where required by law, regulation, or legal process. In
+connection with a merger, acquisition, or asset sale, information may be
+transferred subject to this Policy.
+
+
+6. INTERNATIONAL DATA TRANSFERS
+--------------------------------------------------------------------------------
+We are a Canadian company, but the Service and our service providers operate
+globally. Your personal information may be processed or stored outside Canada,
+including in the United States (for example by infrastructure and payment
+providers) and other jurisdictions where our processors operate. By using the
+Service, you acknowledge such cross-border transfers. We take reasonable steps
+to ensure your information is handled consistent with this Policy and applicable
+law.
+
+
+7. COOKIES, TOKENS, AND SIMILAR TECHNOLOGIES
+--------------------------------------------------------------------------------
+We use essential cookies and tokens to authenticate your session, maintain your
+organization context, protect against cross-site request forgery (CSRF), and
+remember preferences. We do not use advertising cookies. Authentication tokens
+are typically stored as HTTP-only cookies. You can manage or delete cookies in
+your browser, though some features may not function without them.
+
+
+8. DATA RETENTION
+--------------------------------------------------------------------------------
+We retain personal information only as long as necessary for the purposes
+described in this Policy, to comply with legal obligations, to resolve disputes,
+and to enforce our agreements:
+  - Account data is retained while your account is active and for a reasonable
+    period after closure.
+  - Billing and transaction records are retained as required for accounting,
+    tax, and legal purposes.
+  - Hosting customer content may be retained for up to 30 days after cancellation
+    and is then permanently deleted, unless retention is required by law.
+  - Fraud-screening results and security/audit logs are retained for a defined
+    period to support abuse prevention and investigations.
+
+When information is no longer needed, we delete it or de-identify it.
+
+
+9. DATA SECURITY
+--------------------------------------------------------------------------------
+We implement industry-standard technical and organizational safeguards,
+including encryption of credentials and provider tokens at rest (e.g. AES-256),
+HTTPS/TLS in transit, access controls, audit logging, and rate limiting.
+However, no method of transmission or storage is completely secure, and we cannot
+guarantee absolute security. You are responsible for safeguarding your account
+credentials and for securing any customer content or infrastructure you manage
+through the Service.
+
+
+10. YOUR PRIVACY RIGHTS
+--------------------------------------------------------------------------------
+Subject to applicable law, you may:
+  - Access and receive a copy of the personal information we hold about you;
+  - Request correction of inaccurate or incomplete information;
+  - Request deletion of your personal information, subject to legal or
+    contractual retention obligations;
+  - Withdraw consent for optional processing (such as marketing communications)
+    at any time;
+  - Object to or restrict certain processing.
+
+To exercise any of these rights, contact us at privacy@[BRAND DOMAIN]. We will
+respond within a reasonable timeframe and may need to verify your identity.
+
+If you are unsatisfied with our response, you may complain to the Office of the
+Privacy Commissioner of Canada (www.priv.gc.ca).
+
+
+11. CHILDREN'S PRIVACY
+--------------------------------------------------------------------------------
+The Service is not directed to individuals under 18 (or the age of majority in
+their jurisdiction), and we do not knowingly collect personal information from
+them. If you believe we have collected such information, please contact us and we
+will delete it.
+
+
+12. THIRD-PARTY LINKS AND SERVICES
+--------------------------------------------------------------------------------
+The Service may contain links to third-party sites and integrate with
+third-party software (including the Enhance control panel and PayRam). We are not
+responsible for the privacy practices or content of those third parties. This
+Policy does not apply to their services; please review their policies.
+
+
+13. CHANGES TO THIS POLICY
+--------------------------------------------------------------------------------
+We may update this Privacy Policy from time to time. We will post the updated
+Policy and revise the "Last updated" date. For material changes, we may also
+provide notice by email or in-app. Your continued use of the Service after
+changes take effect constitutes acceptance of the revised Policy.
+
+
+14. GOVERNING LAW
+--------------------------------------------------------------------------------
+This Privacy Policy is governed by the laws of the Province of Ontario and the
+federal laws of Canada applicable therein, without regard to conflict-of-law
+principles.
+
+
+15. CONTACT US
+--------------------------------------------------------------------------------
+If you have questions about this Privacy Policy or your personal information,
+please contact our privacy office:
+
+  Privacy:    privacy@[BRAND DOMAIN]
+  Legal:      legal@[BRAND DOMAIN]
+  Support:    support@[BRAND DOMAIN]
+  Website:    https://[BRAND DOMAIN]
+
+
+================================================================================
+END OF PRIVACY POLICY
+================================================================================

@@ -1,0 +1,103 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Build-arg interpolation reads from .env or shell env at uc deploy time,
+        # NOT from .env.docker (loaded via env_file: at runtime only).
+        VITE_API_URL: ${VITE_API_URL:-}
+        VITE_COMPANY_NAME: ${VITE_COMPANY_NAME:-}
+        COMPANY_NAME: ${COMPANY_NAME:-}
+        COMPANY_BRAND_NAME: ${COMPANY_BRAND_NAME:-}
+    image: skypanelv2:latest
+    env_file:
+      - .env.docker
+    environment:
+      NODE_ENV: production
+      IN_DOCKER: "true"
+      HOST: "0.0.0.0"
+      PORT: "3001"
+      UPLOAD_PATH: /app/uploads
+    # Best-effort order on Uncloud (does not wait until healthy).
+    depends_on:
+      - db
+      - redis
+    # Uncloud publishes this container port via Caddy (HTTPS on 80/443).
+    # Custom domain: edit this line to e.g. `panel.yourdomain.com:3001/https`.
+    # Only the app is public — db and redis stay on the Uncloud mesh.
+    x-ports:
+      - 3001/https
+    # One app on each cluster machine; both talk to single db/redis on server2.
+    x-machines:
+      - server1
+    # Apply pending migrations before rolling out app containers.
+    # Inherits env_file + environment. Requires db already reachable (redeploy
+    # after first db boot, or run a one-shot migrate — see git-docs/UNCLOUD.md).
+    x-pre_deploy:
+      command: ["node", "scripts/run-migration.js"]
+      timeout: 10m
+    volumes:
+      - skypanel_uploads:/app/uploads
+    deploy:
+      mode: global
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  # Internal only — do NOT add x-ports or host publish for 5432.
+  # Single Postgres (shared by both app nodes). Stays on server2.
+  db:
+    image: postgres:16-alpine
+    env_file:
+      - .env.docker
+    # Official image reads POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB from env.
+    volumes:
+      - skypanel_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    x-machines:
+      - server1
+    deploy:
+      replicas: 1
+    restart: unless-stopped
+    stop_grace_period: 60s
+
+  # Internal only — do NOT add x-ports or host publish for 6379.
+  # Single Redis (shared by both app nodes). Stays on server2.
+  redis:
+    image: redis:7-alpine
+    env_file:
+      - .env.docker
+    command:
+      [
+        "sh",
+        "-c",
+        'redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"',
+      ]
+    volumes:
+      - skypanel_redis:/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'redis-cli -a "$$REDIS_PASSWORD" ping | grep -q PONG',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    x-machines:
+      - server1
+    deploy:
+      replicas: 1
+    restart: unless-stopped
+
+volumes:
+  skypanel_uploads:
+  skypanel_pgdata:
+  skypanel_redis:

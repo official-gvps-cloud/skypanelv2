@@ -1,0 +1,684 @@
+/* ================================================================================
+   HOME PAGE STYLES
+   ================================================================================ */
+
+:root {
+  /* Align with A0 soft scale (8px / 10px). Global --radius is 0.5rem. */
+  --home-radius: 0.5rem;
+  --home-radius-lg: 0.625rem;
+}
+
+/* --- Grid & Pattern Backgrounds --- */
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.home-hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 50%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 50%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(160deg, black 30%, transparent 80%);
+  -webkit-mask-image: linear-gradient(160deg, black 30%, transparent 80%);
+  opacity: 0.7;
+}
+
+.dark .home-hero-grid-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--primary) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 12%, transparent) 1px, transparent 1px);
+  opacity: 0.5;
+}
+
+/* --- Aurora & Hero Backgrounds (used by other pages) --- */
+
+.home-aurora {
+  background:
+    radial-gradient(56rem 28rem at 10% -10%, color-mix(in oklab, var(--primary) 8%, transparent), transparent 70%),
+    radial-gradient(44rem 26rem at 88% 8%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 72%),
+    linear-gradient(to bottom, var(--background), var(--background) 55%, color-mix(in oklab, var(--muted) 22%, transparent));
+}
+
+.dark .home-aurora {
+  background:
+    radial-gradient(56rem 28rem at 10% -10%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%),
+    radial-gradient(44rem 26rem at 88% 8%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 72%),
+    linear-gradient(to bottom, var(--background), var(--background) 55%, color-mix(in oklab, var(--muted) 22%, transparent));
+}
+
+/* --- Floating Gradient Orbs (used by other pages) --- */
+
+.home-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+  /* Defensive: the float-orb-* animations translate/scale the orb. With
+     `position: absolute` inside a parent that lacks `overflow: hidden`,
+     a transformed element can still extend the document's scrollHeight.
+     `contain: layout` confines the orb's contribution to its own box. */
+  contain: layout;
+}
+
+.home-orb--1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%);
+  top: -15%;
+  left: -8%;
+  animation: float-orb-1 18s ease-in-out infinite;
+}
+
+.home-orb--2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 8%, transparent), transparent 70%);
+  top: 10%;
+  right: -5%;
+  animation: float-orb-2 22s ease-in-out infinite;
+}
+
+.home-orb--3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 6%, transparent), transparent 70%);
+  bottom: -10%;
+  left: 30%;
+  animation: float-orb-3 20s ease-in-out infinite;
+}
+
+.dark .home-orb--1 {
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%);
+}
+
+.dark .home-orb--2 {
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 12%, transparent), transparent 70%);
+}
+
+.dark .home-orb--3 {
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%);
+}
+
+@keyframes float-orb-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, 30px) scale(1.05); }
+  66% { transform: translate(-20px, -15px) scale(0.95); }
+}
+
+@keyframes float-orb-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-35px, 20px) scale(0.95); }
+  66% { transform: translate(25px, -25px) scale(1.05); }
+}
+
+@keyframes float-orb-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.08); }
+  66% { transform: translate(-25px, 15px) scale(0.92); }
+}
+
+/* --- Shimmer Badge Animation (used by other pages) --- */
+
+.home-shimmer-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-shimmer-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--muted-foreground) 12%, transparent),
+    transparent
+  );
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.dark .home-shimmer-badge::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--primary) 15%, transparent),
+    transparent
+  );
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  50% { left: 150%; }
+  100% { left: 150%; }
+}
+
+/* --- Marquee (Trust Strip) --- */
+
+.home-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.home-marquee__track {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.home-marquee__track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* --- Card Styles (used by other pages) --- */
+
+.home-feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--home-radius);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 5%, transparent);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-feature-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+.dark .home-feature-card {
+  background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+}
+
+.dark .home-feature-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+.home-glass-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--home-radius-lg);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+
+.dark .home-glass-panel {
+  background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+}
+
+/* --- Gradient Border Top (utility) --- */
+
+.home-gradient-border-top {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-gradient-border-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--muted-foreground) 30%, transparent) 50%, transparent 100%);
+  opacity: 0.7;
+}
+
+.dark .home-gradient-border-top::before {
+  background: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--primary) 80%, transparent) 50%, transparent 100%);
+}
+
+/* --- Animated Border (used by other pages) --- */
+
+.home-animated-border {
+  position: relative;
+}
+
+.home-animated-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(45deg, transparent 40%, color-mix(in oklab, var(--muted-foreground) 25%, transparent), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  background-size: 200% 200%;
+  animation: border-dance 4s linear infinite;
+  pointer-events: none;
+  /* Defensive: the pseudo-element extends 1px outside the parent via
+     `inset: -1px`. `contain: layout` prevents it from contributing to
+     ancestor scrollHeight if a future caller forgets the `overflow: hidden`
+     on .home-animated-border. */
+  contain: layout;
+}
+
+.dark .home-animated-border::after {
+  background: linear-gradient(45deg, transparent 40%, color-mix(in oklab, var(--primary) 80%, transparent), transparent 60%);
+}
+
+@keyframes border-dance {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* --- Button Glow (used by other pages) --- */
+
+.home-btn-glow {
+  box-shadow: 0 0 20px -4px color-mix(in oklab, var(--foreground) 8%, transparent);
+  transition: box-shadow 0.3s ease;
+}
+
+.home-btn-glow:hover {
+  box-shadow: 0 0 30px -4px color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+
+.dark .home-btn-glow {
+  box-shadow: 0 0 20px -4px color-mix(in oklab, var(--primary) 35%, transparent);
+}
+
+.dark .home-btn-glow:hover {
+  box-shadow: 0 0 30px -4px color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+/* --- CTA Shell (used by other pages) --- */
+
+.home-cta-shell {
+  background: var(--card);
+  border-radius: var(--home-radius-lg);
+}
+
+.dark .home-cta-shell {
+  background: var(--card);
+}
+
+/* --- Pricing Glow (used by other pages) --- */
+
+.home-pricing-glow {
+  position: relative;
+  border: 1px solid var(--border);
+  transition: all 0.4s ease;
+}
+
+.home-pricing-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent 30%, color-mix(in oklab, var(--foreground) 10%, transparent), transparent 70%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  /* Defensive: pseudo-element extends 1px outside the parent via
+     `inset: -1px`. `contain: layout` prevents it from contributing to
+     ancestor scrollHeight if a future caller forgets the `overflow: hidden`
+     on .home-pricing-glow. */
+  contain: layout;
+}
+
+.home-pricing-glow:hover {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+  box-shadow: none;
+}
+
+.dark .home-pricing-glow {
+  border: 1px solid color-mix(in oklab, var(--primary) 25%, transparent);
+}
+
+.dark .home-pricing-glow::before {
+  background: linear-gradient(135deg, transparent 30%, color-mix(in oklab, var(--primary) 50%, transparent), transparent 70%);
+}
+
+.dark .home-pricing-glow:hover {
+  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  box-shadow: none;
+}
+
+/* --- Mobile Optimizations --- */
+
+@media (max-width: 768px) {
+  .bg-grid-pattern {
+    background-size: 16px 16px;
+    opacity: 0.3;
+  }
+
+  .home-hero-grid-lines {
+    background-size: 32px 32px;
+    opacity: 0.35;
+  }
+
+  .home-marquee__track {
+    animation-duration: 20s;
+  }
+
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  .scroll-smooth {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* --- Reduced Motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-orb,
+  .home-shimmer-badge::after,
+  .home-marquee__track,
+  .home-animated-border::after {
+    animation: none !important;
+  }
+
+  .home-feature-card,
+  .home-pricing-glow {
+    transition: none !important;
+  }
+
+  .home-pricing-glow:hover {
+    transform: none !important;
+  }
+}
+
+/* --- Performance --- */
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.responsive-image {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ================================================================================
+   PARTICLE GLOBE STYLES (used by /regions page)
+   ================================================================================ */
+
+.hero-globe-container {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 54vw, 560px);
+  min-width: 0;
+  overflow: visible;
+}
+
+@media (min-width: 1024px) {
+  .hero-globe-container {
+    height: clamp(480px, 46vw, 620px);
+  }
+}
+
+/* ================================================================================
+   HOMEPAGE ILLUSTRATION + BANNER FX
+   (ServerRack / CloudCircuit illustrations + FeatureBanner)
+   ================================================================================ */
+
+/* Drive/trace activity LED pulse */
+.illus-led {
+  opacity: 0.35;
+  animation: illus-led-pulse 1.8s ease-in-out infinite;
+}
+@keyframes illus-led-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Flowing trace (stroke-dash draw) */
+.illus-trace {
+  stroke-dasharray: 4 6;
+  animation: illus-trace-flow 1.6s linear infinite;
+}
+@keyframes illus-trace-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Endpoint node pulse */
+.illus-node {
+  animation: illus-node-pulse 2.2s ease-in-out infinite;
+}
+@keyframes illus-node-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; transform-origin: center; }
+  50% { transform: scale(1.35); opacity: 1; transform-origin: center; }
+}
+
+/* Expanding ring (security key node) */
+.illus-ring {
+  animation: illus-ring-expand 2.4s ease-out infinite;
+  transform-origin: center;
+}
+@keyframes illus-ring-expand {
+  0% { transform: scale(1); opacity: 0.9; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* Gentle float for CPU die + cloud terminal */
+.illus-float {
+  animation: illus-float 6s ease-in-out infinite;
+}
+@keyframes illus-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* FeatureBanner — animated gradient sweep */
+.home-banner__sweep {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    color-mix(in oklab, var(--primary) 10%, transparent) 30%,
+    color-mix(in oklab, var(--primary) 22%, transparent) 50%,
+    color-mix(in oklab, var(--primary) 10%, transparent) 70%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: home-banner-sweep 7s linear infinite;
+}
+@keyframes home-banner-sweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -50% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illus-led,
+  .illus-trace,
+  .illus-node,
+  .illus-ring,
+  .illus-float,
+  .home-banner__sweep {
+    animation: none !important;
+  }
+  .illus-trace {
+    stroke-dasharray: none;
+  }
+}
+
+/* Homepage redesign — hero-11 globe shell helpers */
+.home-globe-section {
+  --home-radius: 0.5rem;
+}
+
+/* Cinematic homepage hero — token bloom behind the globe */
+.home-hero-bloom {
+  background:
+    radial-gradient(
+      ellipse 72% 58% at 52% 48%,
+      color-mix(in oklab, var(--primary) 16%, transparent),
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 42% 32% at 82% 18%,
+      color-mix(in oklab, var(--primary) 8%, transparent),
+      transparent 72%
+    );
+}
+
+.dark .home-hero-bloom {
+  background:
+    radial-gradient(
+      ellipse 72% 58% at 52% 48%,
+      color-mix(in oklab, var(--primary) 34%, transparent),
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 42% 32% at 82% 18%,
+      color-mix(in oklab, var(--primary) 16%, transparent),
+      transparent 72%
+    );
+}
+
+.home-hero-read {
+  background: linear-gradient(
+    105deg,
+    var(--background) 0%,
+    color-mix(in oklab, var(--background) 76%, transparent) 34%,
+    color-mix(in oklab, var(--background) 18%, transparent) 58%,
+    transparent 78%
+  );
+}
+
+@media (max-width: 640px) {
+  .home-hero-read {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--background) 48%, transparent) 0%,
+      color-mix(in oklab, var(--background) 64%, transparent) 42%,
+      var(--background) 100%
+    );
+  }
+}
+
+/* Hosting hero — left-weighted vignette behind the split copy column */
+.home-hero-read-left {
+  background: radial-gradient(
+    ellipse 70% 75% at 22% 48%,
+    color-mix(in oklab, var(--background) 82%, transparent) 0%,
+    color-mix(in oklab, var(--background) 44%, transparent) 55%,
+    transparent 80%
+  );
+}
+
+@media (max-width: 1023px) {
+  .home-hero-read-left {
+    background: radial-gradient(
+      ellipse 95% 60% at 50% 30%,
+      color-mix(in oklab, var(--background) 78%, transparent) 0%,
+      color-mix(in oklab, var(--background) 40%, transparent) 60%,
+      transparent 85%
+    );
+  }
+}
+
+.home-stage-frame {
+  border: 1px solid var(--border);
+  border-radius: var(--home-radius-lg);
+  background: var(--card);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+
+.home-rack-tile {
+  border: 1px solid var(--border);
+  border-radius: var(--home-radius);
+  background: var(--card);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-rack-tile:hover {
+  border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
+  background: color-mix(in oklab, var(--primary) 6%, var(--card));
+  box-shadow: 0 8px 20px color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-rack-tile {
+    transition: none;
+  }
+}
+
+/* ================================================================================
+   STOREFRONT (public marketing) — WiseCP-class light catalog chrome
+   Unlayered so these radii win over leftover rounded-none utilities on
+   marketing pages. Scoped to .storefront so the portal/admin stay untouched.
+   ================================================================================ */
+
+.storefront-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.storefront-table {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--home-radius-lg);
+  background: var(--card);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+
+.storefront-table table {
+  width: 100%;
+  font-size: 0.8125rem;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.storefront [data-slot="card"],
+.storefront [data-slot="alert"] {
+  border-radius: var(--home-radius-lg);
+}
+
+.storefront [data-slot="badge"] {
+  border-radius: 0.375rem;
+}
+
+.storefront [data-slot="button"],
+.storefront [data-slot="input"],
+.storefront [data-slot="select-trigger"],
+.storefront [data-slot="textarea"],
+.storefront [data-slot="navigation-menu-trigger"] {
+  border-radius: var(--home-radius);
+}
+
+.storefront [data-slot="select-content"],
+.storefront [data-slot="dropdown-menu-content"],
+.storefront [data-slot="navigation-menu-viewport"],
+.storefront [data-slot="navigation-menu-content"] {
+  border-radius: var(--home-radius-lg);
+}
+
+.storefront [data-slot="frame"] {
+  border-radius: var(--home-radius-lg);
+}
+
+.storefront [data-slot="tabs-list"] {
+  border-radius: var(--home-radius);
+}
+

@@ -1,0 +1,69 @@
+/**
+ * Resolves UI-facing activity filters (aliases) into SQL predicates for activity_logs.
+ * Columns are left unqualified; callers that join with alias `a.` should run their
+ * existing qualify step (replace entity_type/event_type etc.) against these fragments.
+ */
+
+export function normalizeActivityTypeInput(raw: string): string {
+  return raw.trim().toLowerCase().replace(/[\s-]+/g, "_");
+}
+
+const HOSTING_ALIASES = new Set([
+  "hosting",
+  "web_hosting",
+  "enhance",
+  "enhance_web_hosting",
+  "hosting_subscription",
+  "hosting_wallet",
+]);
+
+const APP_PLATFORM_ALIASES = new Set([
+  "app_platform",
+  "appplatform",
+  "platform_server",
+  "platform_app",
+  "platform_app_domain",
+  "platform_job",
+  "platform_jobs",
+  "platform_template",
+  "platform_github_installation",
+]);
+
+/**
+ * Append an entity/category filter clause and bound values.
+ * Returns the next PostgreSQL placeholder index ($-based numbering).
+ */
+export function appendActivityEntityTypeFilter(opts: {
+  rawValue: string;
+  clauses: string[];
+  params: unknown[];
+  placeholderStart: number;
+}): number {
+  const trimmed = opts.rawValue.trim();
+  if (!trimmed) {
+    return opts.placeholderStart;
+  }
+
+  const norm = normalizeActivityTypeInput(trimmed);
+  const p = opts.placeholderStart;
+
+  if (HOSTING_ALIASES.has(norm)) {
+    opts.clauses.push(
+      `(entity_type IN ('hosting_subscription', 'hosting_wallet') OR event_type LIKE $${p} OR event_type LIKE $${p + 1} OR event_type LIKE $${p + 2} OR (entity_type = $${p + 3} AND entity_id = $${p + 4}))`,
+    );
+    opts.params.push("hosting.%", "billing.hosting_wallet.%", "enhance.%", "platform_integration", "enhance");
+    return p + 5;
+  }
+
+  if (APP_PLATFORM_ALIASES.has(norm)) {
+    opts.clauses.push(
+      `(entity_type IN ('platform_server', 'platform_app', 'platform_app_domain', 'platform_job', 'platform_jobs', 'platform_template', 'platform_github_installation') OR event_type LIKE $${p} OR (entity_type = $${p + 1} AND entity_id = $${p + 2}))`,
+    );
+    opts.params.push("platform.%", "platform_integration", "app_platform");
+    return p + 3;
+  }
+
+  opts.clauses.push(`entity_type = $${p}`);
+  opts.params.push(trimmed);
+  return p + 1;
+}

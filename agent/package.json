@@ -1,0 +1,12 @@
+{
+  "name": "@skypanel/agent",
+  "private": true,
+  "type": "module",
+  "description": "GVPS App Platform host agent — Docker Engine + Caddy jobs over WSS",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npx --no-install esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/agent.mjs --target=node22 && node --check dist/agent.mjs"
+  }
+}

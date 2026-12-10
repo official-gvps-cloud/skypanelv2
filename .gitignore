@@ -1,0 +1,111 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+.codex/*
+.env
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.playwright-mcp
+.opencode
+.codex
+.codacy.yml
+.blackboxcli/*
+.blackboxcli
+# Coverage and local analysis artifacts
+coverage/
+audit-baseline.json
+.cursor/*
+# Environment files
+.env
+.env.local
+.env.production
+.env.docker
+.env.bak.20260809093658
+.env.bak.20260809
+*.local
+.cursor/settings.json
+.flyenv
+.commandcode/
+
+# Runtime data
+uploads/
+temp/
+backups/
+tmp/
+data/
+
+# Database files
+*.db
+*.sqlite
+
+# Secrets
+secrets/
+keys/
+
+# Editor and OS files
+.cursor/rules/no-browser-automation.mdc
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.vs/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.grok
+
+# Openclaw / local agent state
+*.superpowers
+*.jules
+*.remember
+*.openclaw
+.openclaw/
+BOOTSTRAP.md
+HOSTING_PANEL_BLUEPRINT.md
+memory/
+HEARTBEAT.md
+IDENTITY.md
+MEMORY.md
+SOUL.md
+# Ignore internal Trae plan artifacts
+/.trae/
+TOOLS.md
+USER.md
+
+# Miscellaneous local tooling
+.hermes/
+.claude-docs/
+.claude
+.kiro
+.zcode
+.v2c/
+.video_agent/
+.mimosa/
+.agents/skills
+*.kilo
+docker-compose.override.yml
+.minimax
+.minimax/*
+# Ignore insiders AI rules
+.github/instructions/codacy.instructions.md
+.claude/settings.local.json
+.opencode/plugins/emdash-notifications.js
+.devin/hooks.v1.json
+.qodo
+.tokensave
+/.mcp.json
+
+docs/superpowers
+analysis/
+.superdesign/tmp/

@@ -1,0 +1,94 @@
+# Production Checklist
+
+Pre-deployment verification checklist for SkyPanelV2. Complete every item before promoting to production.
+
+---
+
+## 1. Environment Configuration
+
+- [ ] Copy `.env.example` to `.env` and fill all values
+- [ ] Run `node scripts/verify-env.js` — zero errors required
+- [ ] `NODE_ENV=production` is set
+- [ ] `JWT_SECRET` is a strong, unique value (≥32 chars, not a placeholder)
+- [ ] `SSH_CRED_SECRET` is generated via `node scripts/generate-ssh-secret.js`
+- [ ] `ENCRYPTION_KEY` is generated via `node scripts/generate-encryption-key.js`
+- [ ] `DATABASE_URL` points to the production PostgreSQL instance
+- [ ] `PAYRAM_BASE_URL` points at the live PayRam instance and `PAYRAM_API_KEY` is the live project key
+- [ ] `AUTO_CREATE_ORG=false` in production
+- [ ] `CSRF_ENFORCE` is not `false`
+- [ ] `TRUST_PROXY` is set appropriately for your proxy chain (`1` for single proxy, `2` for Cloudflare + proxy)
+- [ ] rDNS zone is a DNS zone you control (Admin → Networking; `.env` `RDNS_BASE_DOMAIN` is only a seed). Not a placeholder or `nip.io`
+- [ ] All placeholder values (`your-*`, `example.com`) have been replaced
+- [ ] `STARTUP_SIDE_EFFECTS_ENABLED=true` for real production runtime; only set it to `false` for local validation boots
+
+## 2. Database
+
+- [ ] PostgreSQL is accessible from the application host
+- [ ] Run `node scripts/run-migration.js` to apply all pending migrations
+- [ ] Verify migration count matches expected: compare `migrations/` directory with `schema_migrations` table
+- [ ] Run `npm run seed:admin` to create the initial admin account
+- [ ] Run `node scripts/seed-branding.js` to sync branding from `.env` to the database
+- [ ] Database backups are configured and tested
+- [ ] Connection pooling is configured (recommended: PgBouncer or Neon pooler)
+
+## 3. Security
+
+- [ ] Run `npm run audit:security` — no high-severity vulnerabilities
+- [ ] CORS origins (`CLIENT_URL`) match the production domain only
+- [ ] Rate limiting is configured and not disabled
+- [ ] HTTPS is enforced (via reverse proxy or load balancer)
+- [ ] `HttpOnly` + `Secure` flags on `skypanel_auth_token` cookie
+- [ ] No `localStorage` auth token reads in frontend code
+- [ ] Organization data isolation is enforced (all queries scoped by `organization_id`)
+
+## 4. Build & Type Check
+
+- [ ] `npm run check` passes (TypeScript type check)
+- [ ] `npm run lint` passes (ESLint, 0 errors)
+- [ ] `npm run build` succeeds (includes `docs:api:sync` pre-build hook)
+- [ ] No console errors in production build
+
+## 5. Provider Integration
+
+- [ ] An active Linode provider exists at **Admin → Compute → Providers** and its Validate button reports Valid (this DB-stored credential is the panel's only Linode API key)
+- [ ] Linode API connectivity verified: `curl -H "Authorization: Bearer $LINODE_API_TOKEN" https://api.linode.com/v4/account` with the token configured at Admin → Compute → Providers
+- [ ] PayRam API key verified against the live instance (`GET /api/v1/ticker` with the `API-Key` header)
+- [ ] Email delivery tested (Resend or SMTP)
+- [ ] rDNS base domain (dashboard or `RDNS_BASE_DOMAIN` seed) is a valid DNS zone you control
+- [ ] If App Platform is enabled: `agent/dist/agent.mjs` is present, Feature Toggles is on, GitHub App is set on Health if git deploys are offered, `APP_PLATFORM_TAG` is set if you want a branded Linode tag (unit name stays `gvpscloud-agent`)
+- [ ] Reverse proxy upgrades WebSockets for `/api/platform/agent` and `/api/platform/console/:appId`
+
+## 6. Infrastructure
+
+- [ ] Reverse proxy (Caddy/Nginx) configured with:
+  - HTTPS termination
+  - Proxy headers (`X-Forwarded-For`, `X-Forwarded-Proto`)
+  - SSE support for `/api/notifications/stream`
+  - All frontend, API, SSE, and SSH WebSocket traffic routed to Express on `:3001`
+  - WebSocket upgrade support for `/api/vps/:id/ssh`, `/api/platform/agent`, and `/api/platform/console/:appId`
+- [ ] Process manager (PM2) configured: `npm run pm2:start`
+- [ ] `ecosystem.config.cjs` reviewed for correct settings
+- [ ] If doing a local validation-only PM2 boot, use `STARTUP_SIDE_EFFECTS_ENABLED=false` with alternate ports to avoid touching live schedulers/services
+- [ ] Log rotation configured
+- [ ] File upload directory (`UPLOAD_PATH`) exists and is writable
+- [ ] Firewall rules allow only ports 80/443 (and 22 for SSH admin)
+
+## 7. Monitoring & Alerting
+
+- [ ] Application health endpoint responds: `GET /api/health`
+- [ ] Better Stack / Better Uptime integration configured (optional)
+- [ ] Log aggregation configured (stdout/PM2 logs)
+- [ ] Disk space monitoring on database and upload volumes
+- [ ] SSL certificate expiry monitoring
+
+## 8. Pre-Release Verification
+
+See [Pre-Release Verification](pre-release-verification.md) for the full verification procedure.
+
+## 9. Rollback Plan
+
+- [ ] Previous build artifact is archived
+- [ ] Database migration rollback plan documented (never modify existing migrations — add new ones)
+- [ ] Environment variable changes are tracked in version control (`.env.example`)
+- [ ] PM2 reload command tested: `npm run pm2:reload`
+- [ ] DNS TTL is low enough for quick failover if applicable

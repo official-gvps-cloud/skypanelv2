@@ -1,0 +1,42 @@
+# Secrets and local environment files are supplied at container runtime.
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Dependencies and generated output.
+node_modules
+dist
+dist-ssr
+build
+.vite
+coverage
+
+# Runtime data must be mounted as volumes instead of copied into the image.
+uploads
+data
+temp
+tmp
+backups
+logs
+
+# Repository and local tooling that are not needed to build or run the app.
+.git
+.github
+.cursor
+.claude
+.codex
+.opencode
+.agents
+.remember
+analysis
+memory
+tests
+git-docs
+repo-docs
+
+# Local editor and OS files.
+.idea
+.vscode
+.DS_Store
+*.log

@@ -1,0 +1,350 @@
+================================================================================
+PLACEHOLDERS — replace before publishing
+================================================================================
+  SkyPanelV2            -> your operating brand name (from COMPANY_NAME / VITE_COMPANY_NAME)
+  [LEGAL ENTITY NAME]   -> optional legal/corporate entity name
+  [BRAND DOMAIN]        -> your primary domain (e.g. example.com)
+================================================================================
+
+TERMS OF SERVICE
+Last updated: June 24, 2026
+
+
+1. ACCEPTANCE OF TERMS
+--------------------------------------------------------------------------------
+By accessing or using SkyPanelV2 (the "Service"), operated by [LEGAL ENTITY NAME]
+(the "Company", "we", "us", or "our"), you ("you" or "the Customer") agree to be
+bound by these Terms of Service (the "Terms"). If you do not agree to these Terms,
+you must not access or use the Service.
+
+These Terms form a legally binding agreement between you and the Company regarding
+your use of our cloud platform and all related products and services. If you are
+using the Service on behalf of an organization, you represent that you are
+authorized to bind that organization to these Terms.
+
+
+2. DESCRIPTION OF SERVICE
+--------------------------------------------------------------------------------
+SkyPanelV2 is a cloud hosting reseller platform. The Service includes, but is not
+limited to:
+
+  - Virtual Private Server (VPS) provisioning, lifecycle management, SSH console
+    access, backups, block-storage volumes, network transfer (egress), and rescue
+    mode, delivered through third-party infrastructure providers.
+  - Shared web hosting and website management (the "Hosting Services"), delivered
+    through the Enhance hosting control panel, including:
+      * Website, domain, DNS zone, and SSL/TLS certificate management;
+      * Email hosting (mailboxes, autoresponders, client configuration);
+      * Database hosting (MySQL and PostgreSQL), database users, and privileges;
+      * Application hosting (PHP/LSAPI, Node.js, WordPress, Joomla, and other
+        supported applications);
+      * Scheduled tasks, file management, and related tooling.
+  - Prepaid wallet and usage-based billing, invoices, and transaction history.
+  - Organization and team management with custom roles and granular permissions.
+  - A support ticket system, documentation, an API, and API key access.
+
+The Service is provided on a commercial basis to customers worldwide. We may add,
+modify, suspend, or discontinue any feature or product at any time, with or
+without notice, subject to any applicable notice requirements in these Terms.
+
+
+3. ACCOUNT REGISTRATION AND SECURITY
+--------------------------------------------------------------------------------
+3.1 Account creation. You must provide accurate, complete, and current
+    information when registering and must keep that information up to date.
+
+3.2 Eligibility. You must be at least 18 years of age (or the age of majority in
+    your jurisdiction) to create an account or use the Service.
+
+3.3 Account security. You are responsible for safeguarding your credentials and
+    for all activity that occurs under your account or any account within your
+    organization. You must notify us immediately of any unauthorized access or
+    suspected compromise. We strongly recommend enabling two-factor
+    authentication (2FA).
+
+3.4 Fraud and abuse screening. To protect the Service and other customers, we
+    screen signups, sessions, and payments for fraud, proxies, VPNs, Tor exit
+    nodes, and other indicators of abuse. We may refuse service, block an IP
+    address, suspend an account, or void a transaction based on these checks,
+    in each case at our discretion. See our Privacy Policy for how screening
+    data is handled.
+
+3.5 One account per person. You may not create accounts to circumvent
+    suspensions, rate limits, blocks, or billing obligations.
+
+
+4. FEES, BILLING, AND PAYMENTS
+--------------------------------------------------------------------------------
+4.1 Pricing and currency. All fees are charged and displayed in United States
+    Dollars (USD) unless explicitly stated otherwise in writing. Product plans
+    may be billed hourly, monthly, or on another usage interval shown at
+    checkout. Applicable taxes (including Canadian GST/HST/PST where required)
+    may be added where the law requires.
+
+4.2 Prepaid wallet model. The Service primarily operates on a prepaid wallet
+    basis. You fund a wallet in advance, and usage (for example VPS hourly cost,
+    block-storage volumes, network egress, and recurring hosting subscriptions)
+    is debited from that balance. Separate product-specific wallets (for example
+    a hosting wallet) may apply where enabled. Services may be suspended or
+    terminated if a required balance reaches zero.
+
+4.3 Payment methods. Payments to fund wallets and to purchase subscriptions are
+    processed through PayRam, our payment processor, which supports credit/debit
+    cards and cryptocurrency (BTC, ETH, USDC, USDT and others). Card payments are
+    completed through regulated third-party providers integrated with PayRam.
+    Additional fees may be imposed by your bank, card network, or payment
+    provider and are your responsibility. We do not store your full payment
+    instrument details; PayRam and its providers process the transaction.
+
+4.4 REFUNDS — ALL SALES ARE FINAL.
+    Unless one of the narrow exceptions below applies, we do NOT issue refunds,
+    credits, or chargebacks for any reason, including for unused subscription
+    time, partially or fully consumed services, prepaid wallet balances, or
+    dissatisfaction with the Service. You are responsible for monitoring your own
+    usage and balances.
+
+    The ONLY circumstances in which a refund or credit may be issued are:
+
+      (a) Erroneous or duplicate charges. Where we charged you in error or
+          processed a duplicate transaction, we will correct it by refunding or
+          crediting the erroneous amount upon verification.
+
+      (b) Sole-discretion goodwill. We may, in our sole and absolute discretion,
+          issue a refund or account credit as a goodwill gesture on a
+          case-by-case basis. Any such refund is exceptional and does not create
+          any ongoing obligation or precedent.
+
+      (c) Account closure. A refund may be available upon account closure,
+          subject to the then-current account-closure policy published at the
+          time of closure. (The account-closure process and its eligibility
+          criteria are being finalized and will be documented when available;
+          until then, closure-based refunds are handled on request at our sole
+          discretion.)
+
+    Refunds, where approved, are typically issued as account credit to your
+    wallet, as we determine. Cryptocurrency payments are irreversible and are not
+    refunded on-chain. No refund or credit is owed for services suspended or
+    terminated due to a violation of these Terms.
+
+4.5 Usage overages. Product-specific usage overages (for example network egress
+    beyond an included quota) may be billed against prepaid balances or credits
+    where enabled.
+
+4.6 Price changes. We may adjust pricing with at least 30 days' notice. Continued
+    use of a paid service after the effective date of a price change constitutes
+    acceptance of the new pricing.
+
+
+5. ACCEPTABLE USE POLICY
+--------------------------------------------------------------------------------
+You agree not to use, and not to allow others to use, the Service to:
+
+  - Violate any applicable law, regulation, or third-party right;
+  - Distribute malware, ransomware, or other harmful code;
+  - Engage in fraudulent, deceptive, abusive, or illegal activity;
+  - Launch or facilitate denial-of-service (DDoS) attacks, or otherwise abuse
+    network or computing resources;
+  - Mine cryptocurrency without our prior written consent;
+  - Send spam, phishing, spoofing, or unsolicited bulk communications, or to use
+    any email capability to do so;
+  - Host, store, or distribute content that infringes copyrights, trademarks, or
+    other intellectual property rights;
+  - Operate phishing sites or pages designed to deceive users;
+  - Attempt unauthorized access to accounts, systems, or networks (including
+    ours and third parties');
+  - Interfere with, disrupt, or compromise the integrity or performance of the
+    Service; or
+  - Sustainedly exceed shared-resource plan limits (fair-use).
+
+Violations may result in immediate suspension or termination of your account
+and/or specific services, without refund, and may include permanent IP blocking.
+
+
+6. SERVICE-SPECIFIC TERMS
+--------------------------------------------------------------------------------
+6.1 Customer content. You own and are solely responsible for all content, files,
+    data, databases, and configurations you store or process through the Service.
+    You must ensure your content complies with applicable law and these Terms.
+
+6.2 VPS and infrastructure. VPS instances are provisioned through third-party
+    infrastructure providers. You are responsible for securing, patching, and
+    backing up your instances. We are not liable for upstream provider outages,
+    data loss on customer-managed instances, or defects in third-party software.
+
+6.3 Hosting Services (Enhance). The Hosting Services are delivered through the
+    Enhance control panel, which is third-party software. While we operate and
+    manage the service and your subscription:
+      - Hosting subscriptions are billed on a recurring basis (typically monthly)
+        from your prepaid balance. Services may be suspended if the required
+        balance reaches zero.
+      - Upon cancellation, hosting data (websites, databases, mailboxes, files)
+        may be retained for up to 30 days and is then permanently deleted. You
+        are responsible for exporting all data before cancellation.
+      - Single sign-on (SSO) may be used to access the control panel. You are
+        responsible for controlling access within your organization.
+      - Third-party control-panel software is provided "as is"; we are not
+        responsible for upstream software defects outside our control, though we
+        will use reasonable efforts to resolve or escalate issues.
+
+6.4 Domains and DNS. You must own or have lawful control over any domain you add.
+    You are responsible for domain registration, renewal, and DNS accuracy. We
+    are not a domain registrar unless explicitly stated.
+
+6.5 Email. Email capabilities must not be used to send spam, phishing, spoofing,
+    or unsolicited bulk email. We may monitor outbound email volume and suspend
+    accounts that violate this policy.
+
+6.6 Certificates. SSL/TLS certificates may be provisioned for eligible domains
+    and renewed automatically where possible. You may install custom certificates
+    where supported.
+
+6.7 Resource limits and fair use. Each plan may enforce hard resource limits.
+    Shared resources are subject to fair-use policies; sustained overuse may
+    result in throttling, suspension, or a required upgrade.
+
+
+7. DMCA AND COPYRIGHT
+--------------------------------------------------------------------------------
+7.1 Copyright policy. You must not store, publish, or distribute content that
+    infringes the intellectual property rights of others.
+
+7.2 Takedown notices. Copyright owners (or authorized agents) may submit a
+    notice to legal@[BRAND DOMAIN] that includes: identification of the
+    copyrighted work; identification of the infringing material and its location;
+    your contact information; a good-faith belief statement; a statement under
+    penalty of perjury of accuracy and authorization; and your signature.
+
+7.3 Counter-notification. If you believe content was removed in error, you may
+    submit a counter-notification with the information required by applicable law.
+    We will restore content within 10-14 business days of receiving a valid
+    counter-notice unless the complainant initiates legal action.
+
+7.4 Repeat infringers. Accounts with repeated valid notices may be terminated at
+    our discretion without refund.
+
+
+8. SERVICE LEVELS
+--------------------------------------------------------------------------------
+8.1 Uptime target. We target 99.9% monthly uptime for core services, excluding
+    scheduled maintenance and factors outside our reasonable control (including
+    third-party provider outages and customer-caused issues).
+
+8.2 Maintenance. We provide notice before planned maintenance that may impact
+    availability where reasonably possible.
+
+8.3 Service credits. Service credits, if any, are governed by a separate SLA
+    document if published, and are provided as account credit, not as a cash
+    refund.
+
+
+9. DATA AND PRIVACY
+--------------------------------------------------------------------------------
+Your use of the Service is also governed by our Privacy Policy, available at
+https://[BRAND DOMAIN]/privacy and incorporated by reference. You acknowledge
+that your data (including personal information) is processed as described there,
+including sharing with processors such as PayRam (payments, card and crypto),
+FraudLabsPro (fraud screening), Enhance (hosting), and our infrastructure and
+email providers. We do
+not claim ownership over your customer content.
+
+
+10. INTELLECTUAL PROPERTY
+--------------------------------------------------------------------------------
+The Service, its software, branding, and original content are owned by the
+Company and protected by applicable intellectual property laws. You may not copy,
+modify, distribute, or create derivative works of the Service without our prior
+written consent. Your customer content remains your property.
+
+
+11. DISCLAIMER; LIMITATION OF LIABILITY
+--------------------------------------------------------------------------------
+11.1 "As is". The Service is provided "as is" and "as available" with all faults
+    and without warranties of any kind, whether express, implied, or statutory,
+    to the maximum extent permitted by law.
+
+11.2 Limitation of liability. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW,
+    IN NO EVENT WILL THE COMPANY BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
+    SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS,
+    REVENUE, DATA, GOODWILL, OR BUSINESS OPPORTUNITY, ARISING OUT OF OR RELATED
+    TO THE SERVICE, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE), OR
+    OTHERWISE.
+
+11.3 Aggregate cap. Our aggregate liability for all claims arising out of or
+    related to the Service or these Terms will not exceed the total amount you
+    paid to us in the twelve (12) months preceding the event giving rise to the
+    claim.
+
+11.4 The limitations in this Section apply even if a remedy fails of its
+    essential purpose.
+
+
+12. SUSPENSION AND TERMINATION
+--------------------------------------------------------------------------------
+12.1 By you. You may stop using the Service and close your account at any time by
+    contacting support. You remain responsible for all fees incurred up to the
+    time of closure. Any closure-based refund is governed by Section 4.4(c).
+
+12.2 By us. We may suspend or terminate your account, in whole or in part, for:
+    non-payment; violation of these Terms or the Acceptable Use Policy; fraud or
+    abuse; security risk; or as otherwise required to protect the Service or
+    others. Termination for cause may be immediate and without refund.
+
+12.3 Effect of termination. Upon termination, your access ceases. We may delete
+    customer data after the applicable retention period (e.g., up to 30 days for
+    hosting data), except where retention is required by law. You must export any
+    data you need before termination, as we are not obligated to retain it.
+
+
+13. CHANGES TO THESE TERMS
+--------------------------------------------------------------------------------
+We may modify these Terms from time to time. We will communicate material changes
+by email or in-app notice, or by posting the updated Terms. Your continued use of
+the Service after the effective date constitutes acceptance of the revised Terms.
+If you do not agree, you may close your account as provided in Section 12.1.
+
+
+14. GOVERNING LAW AND DISPUTE RESOLUTION
+--------------------------------------------------------------------------------
+14.1 Governing law. These Terms and any dispute arising out of or related to
+    them or to the Service are governed by the laws of the Province of Ontario
+    and the federal laws of Canada applicable therein, without regard to
+    conflict-of-law principles.
+
+14.2 Jurisdiction. You and the Company irrevocably attorn to the exclusive
+    jurisdiction of the courts of the Province of Ontario (and, where applicable,
+    the Federal Court of Canada) for any such dispute, except that the Company
+    may seek injunctive or equitable relief in any court of competent
+    jurisdiction to protect its intellectual property or the Service.
+
+14.3 Informal resolution. The parties will attempt in good faith to resolve any
+    dispute informally before initiating court proceedings.
+
+
+15. GENERAL PROVISIONS
+--------------------------------------------------------------------------------
+15.1 Entire agreement. These Terms, together with the Privacy Policy and any
+    other policies referenced herein, constitute the entire agreement regarding
+    the Service.
+
+15.2 Severability. If any provision is found unenforceable, the remainder
+    remains in full force and effect.
+
+15.3 No waiver. Our failure to enforce a right or provision is not a waiver.
+
+15.4 Assignment. You may not assign these Terms or your account without our
+    consent. We may assign these Terms in connection with a merger, acquisition,
+    or sale of assets.
+
+15.5 Notices. Legal notices may be sent to legal@[BRAND DOMAIN].
+
+
+16. CONTACT INFORMATION
+--------------------------------------------------------------------------------
+  General support:  support@[BRAND DOMAIN]
+  Legal / privacy:  legal@[BRAND DOMAIN]
+  Website:          https://[BRAND DOMAIN]
+
+
+================================================================================
+END OF TERMS OF SERVICE
+================================================================================
